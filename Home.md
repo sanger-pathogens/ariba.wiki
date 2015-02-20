@@ -29,18 +29,19 @@ A summary of ARIBA's findings can be found in the file `report.tsv` (or the same
 |-----------------|-------------|
 | 1. gene         | Name of gene from reference input FASTA file |
 | 2. flag         | Number encoding assembly outcome (see below for explanantion) |
-| 3. gene_len     | Length of reference gene in nucleotides |
-| 4. var_type     | Type of variant |
-| 5. var_effect   | Effect of variant |
-| 6. new_aa       | New amino acid(s) in the assembled gene |
-| 7. gene_start   | Position of nucleotide in reference gene where variant starts |
-| 8. gene_end     | Position of nucleotide in reference gene where variant ends |
-| 9. gene_nt      | Nucleotide in reference gene |
-| 10. scaffold    | Name of assembly scaffold |
-| 11. scaff_len   | Length of scaffold |
-| 12. scaff_start | Position of nucleotide in scaffold where variant starts |
-| 13. scaff_end   | Position of nucleotide in scaffold where variant ends |
-| 14. scaff_nt    | Nucleotide in scaffold |
+| 3. cluster      | Cluster number that gene came from |
+| 4. gene_len     | Length of reference gene in nucleotides |
+| 5. var_type     | Type of variant |
+| 6. var_effect   | Effect of variant |
+| 7. new_aa       | New amino acid(s) in the assembled gene |
+| 8. gene_start   | Position of nucleotide in reference gene where variant starts |
+| 9. gene_end     | Position of nucleotide in reference gene where variant ends |
+| 10. gene_nt     | Nucleotide in reference gene |
+| 11. scaffold    | Name of assembly scaffold |
+| 12. scaff_len   | Length of scaffold |
+| 13. scaff_start | Position of nucleotide in scaffold where variant starts |
+| 14. scaff_end   | Position of nucleotide in scaffold where variant ends |
+| 15. scaff_nt    | Nucleotide in scaffold |
 
 If a gene is assembled with no variants then there will be one row for that gene, with information only in columns 1, 2 and 3. Otherwise, there is one row per variant. If you want a short summary of genes present and the corresponding flags, run:
 
