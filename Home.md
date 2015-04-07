@@ -10,7 +10,25 @@ Please see the [readme](https://github.com/sanger-pathogens/ariba) from the ARIB
 
 # Usage
 
-The installation installs a single script called `ariba`. With your reference genes in the FASTA file `genes.fasta`, and forwards and reverse paired reads in the FASTQ files `reads_1.fq`, `reads_2.fq`, run:
+The installation installs a single script called `ariba`, which can be used to run several tasks.
+
+## Reference genes
+
+A FASTA file of reference genes is required. This can be sanity checked using
+
+    ariba refcheck genes.fasta
+
+and a new, fixed version can be made with
+
+    ariba refcheck -o genes.fixed genes.fa
+
+To see all the options, run
+
+    ariba refcheck --help
+
+## Run local assemblies
+
+First, sanity check the input genes FASTA file using `ariba refcheck` (see above). Next, with your reference genes in the FASTA file `genes.fasta`, and forwards and reverse paired reads in the FASTQ files `reads_1.fq`, `reads_2.fq`, run:
 
     ariba run genes.fasta reads_1.fq reads_2.fq out_dir
 
@@ -21,7 +39,7 @@ To see all the options, use `--help`:
 
     ariba run --help
 
-# Ouptut
+## Ouptut
 
 A summary of ARIBA's findings can be found in the file `report.tsv` (or the same information is written to the Excel file `report.xls`, if you prefer). There is at least one row per gene that had reads mapped to it. The meaning of the columns is as follows:
 
@@ -58,6 +76,19 @@ ARIBA currently keeps all files relating to assembly in the output directory. Th
 * `assembly.reads_mapped.bam` - a sorted indexed BAM file of reads mapped to the assembly
 * `reads_1.fq`, `reads_2.fq` - FASTA files of the reads and their mates that mapped to the reference gene
 * `gene.reads_mapped.bam` - sorted indexed BAM file of reads mapped to the reference gene.
+
+## Summarising output from more than one ARIBA run
+
+Report files can be summarised using
+
+    ariba summary out.tsv in.report.1.tsv in.report.2.tsv ...
+
+The output file format is tab-delimited unless the filename ends with '.xls', in which case an Excel file is made.
+
+To get all the options, run
+
+    ariba summary --help
+
 
 # Flag
 
