@@ -46,7 +46,7 @@ A summary of ARIBA's findings can be found in the file `report.tsv` (or the same
 | Column            | description |
 |-------------------|-------------|
 | 1. gene           | Name of gene from reference input FASTA file |
-| 2. flag           | Number encoding assembly outcome (see below for explanantion) |
+| 2. flag           | Number encoding assembly outcome (see below for explanation) |
 | 3. reads          | Number of reads in the cluster
 | 4. cluster        | Cluster number that gene came from |
 | 5. gene_len       | Length of reference gene in nucleotides |
