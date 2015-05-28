@@ -39,7 +39,7 @@ To see all the options, use `--help`:
 
     ariba run --help
 
-## Ouptut
+## Output
 
 A summary of ARIBA's findings can be found in the file `report.tsv` (or the same information is written to the Excel file `report.xls`, if you prefer). There is at least one row per gene that had reads mapped to it. The meaning of the columns is as follows:
 
