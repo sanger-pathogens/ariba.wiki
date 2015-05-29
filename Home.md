@@ -83,7 +83,12 @@ Report files can be summarised using
 
     ariba summary out.tsv in.report.1.tsv in.report.2.tsv ...
 
-The output file format is tab-delimited unless the filename ends with '.xls', in which case an Excel file is made.
+The output file format is tab-delimited unless the filename ends with '.xls', in which case an Excel file is made. Each gene for each run is summarised into a single number, with the meaning as follows.
+
+* 0 - gene not present (assembly failure or % identity between scaffold and gene too low)
+* 1 - it's there, but doesn't have a complete ORF
+* 2 - it's there, but not assembled into a unique contig
+* 3 - it's there in a unique contig.
 
 To get all the options, run
 
