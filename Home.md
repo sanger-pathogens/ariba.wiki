@@ -112,5 +112,6 @@ The output is:
     [ ] scaffold_graph_bad
     [ ] assembly_fail
     [ ] variants_suggest_collapsed_repeat
+    [ ] hit_both_strands
 
 Flag 27 is an ideal result - the gene was assembled into one unique contig with a complete open reading frame.
