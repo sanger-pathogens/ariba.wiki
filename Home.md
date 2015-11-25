@@ -87,7 +87,7 @@ The output file format is tab-delimited unless the filename ends with '.xls', in
 
 * 0 - gene not present (assembly failure or % identity between scaffold and gene too low)
 * 1 - it's there, but doesn't have a complete ORF or is not unique
-* 2 - it's there, but not assembled into a unique contig with a complete ORF
+* 2 - it's there, assembled into a unique contig, but not with a complete ORF
 * 3 - it's there in a unique contig with a complete ORF, but has at least one non-synonymous variant
 * 4 - it's there in a unique contig with a complete ORF, and the only variants (if any at all) are synonymous.
 
