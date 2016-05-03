@@ -8,21 +8,39 @@ The input is a FASTA file of reference genes and paired sequencing reads. ARIBA 
 
 Please see the [readme](https://github.com/sanger-pathogens/ariba) from the ARIBA github repository for installation instructions.
 
-# Usage
+# Synopsis
 
-The installation installs a single script called `ariba`, which can be used to run several tasks.
+Get reference data (in this example, from CARD, but others are available or
+you can provide your own).
 
-## Reference genes
+    ariba getref card out.card
 
-A FASTA file of reference genes is required. This can be sanity checked using
+Prepare reference data for ARIBA
 
-    ariba refcheck genes.fasta
+    ariba prepareref --ref_prefix out.card out.card.prepareref
 
-and a new, fixed version can be made with
+Run local assemblies and call variants
 
-    ariba refcheck -o genes.fixed genes.fa
+    ariba run out.card.prepareref reads1.fastq reads2.fastq out.run
 
-To see all the options, run
+Summarise data from several runs (in this case 3)
 
-    ariba refcheck --help
+    ariba summary out.summary report1.tsv report2.tsv report3.tsv
+
+
+# Tasks
+
+The installation installs a single script called `ariba`, which can be used to run
+several tasks. Run `ariba` with no options to list all the available tasks.
+The tasks are:
+
+* [[getref|Task:-getref]]: Download reference data
+* [[prepareref|Task:-prepareref]]: Prepare reference data for running the pipeline
+* [[run|Task:-run]]: Run the ARIBA local assembly pipeline
+* [[reportfilter|Task:-reportfilter]]: Filter `report.tsv` file
+* [[summary|Task:-summary]]: Summarise multiple reports made by `run`
+* [[flag|Task:-flag]]: Translate the meaning of a flag output by the pipeline
+* [[test|Task:-test]]: Run on a small test dataset
+* [[version|Task:-version]]: Print versions and exit
+
 
