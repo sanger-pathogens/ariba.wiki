@@ -77,19 +77,6 @@ ARIBA currently keeps all files relating to assembly in the output directory. Th
 * `reads_1.fq`, `reads_2.fq` - FASTA files of the reads and their mates that mapped to the reference gene
 * `gene.reads_mapped.bam` - sorted indexed BAM file of reads mapped to the reference gene.
 
-## Summarising output from more than one ARIBA run
-
-Report files can be summarised using
-
-    ariba summary out.tsv in.report.1.tsv in.report.2.tsv ...
-
-The output file format is tab-delimited unless the filename ends with '.xls', in which case an Excel file is made. All the input files must be in TSV format, not Excel. Each gene for each run is summarised into a single number, with the meaning as follows.
-
-* 0 - gene not present (assembly failure or % identity between scaffold and gene too low)
-* 1 - it's there, but doesn't have a complete ORF or is not unique
-* 2 - it's there, assembled into a unique contig, but not with a complete ORF
-* 3 - it's there in a unique contig with a complete ORF, but has at least one non-synonymous variant
-* 4 - it's there in a unique contig with a complete ORF, and the only variants (if any at all) are synonymous.
 
 To get all the options, run
 
