@@ -4,6 +4,20 @@ This prepares reference data for use with the task `run`.
 The input can be either provided by the user, or downloaded
 using the task [[`getref`|Task:-getref]].
 
+`prepareref` will do the following:
+
+1. Sanity check the input fasta file(s) and (if present) metadata
+file. Inconsistent/bad data will be removed and reported
+in log files.
+
+2. Run cd-hit on the sequences that pass stage 1.
+
+3. Run bowtie2-build on the cluster representatives from cd-hit.
+
+The output directory it makes is then used as input to
+the task `run`.
+
+
 ## Using downloaded data
 
 Assuming `ariba getref` was run with the output files prefix
@@ -18,4 +32,93 @@ used as input to the task [[`run`|Task:-run]].
 
 ## User-provided data
 
-To do: add description of file formats.
+The usage is:
+
+    ariba prepareref --presabs file.fa --varonly file2.fa \
+       --noncoding file3.fa  --metadata metadata.tsv out_dir
+
+where the meaning of the input files is described below.
+
+
+### Reference sequences
+
+There are three types of reference sequences that can be used,
+provided in three separate FASTA files. At least one must be
+provided.
+
+1. Presence/absence genes, using the option `--presabs`.
+ARIBA will look for these genes in the
+input reads and report any that it finds.
+
+2. Variants only genes, using the options `--varonly`.
+These should have variant details specified
+in the metadata file (see below). ARIBA reports whenever it finds
+the given variants in these genes. If you supply a variants only
+gene, but no variant, then the gene will be removed during
+sanity checks.
+
+3. Non-coding sequences, using the option `--noncoding`.
+These are arbitrary sequences that
+do not have to be coding. Any gene-related analysis is skipped
+for these sequences (eg looking for non-synonymous amino acid changes).
+
+At least one of these files must be supplied so
+that `preparef` is given at least one sequence to work with.
+
+
+### Metadata
+
+There is an optional metadata file. This must be tab-delimited and
+consists of four columns:
+
+1. Sequence name. This must match the name used in the FASTA file.
+
+2. Variant type. Must be one of "p" for protein, "n" for
+nucleotide, or "." if this line is not describing a variant.
+Currently only SNPs are supported. "p" should be used for
+presence/absence genes and for variants-only genes. "n" should
+be used for non-coding sequences.
+
+3. Variant change, of the form \<wild type\>\<position\>\<variant type\>,
+for example K10L.
+Should be "." if column two is also ".".
+
+4. Free text that can be used to describe the sequence and/or the
+variant. Put a "." if you do not want to provide a description.
+
+More than one line can be used for each reference sequence, for
+when there are multiple variants or descriptions.
+
+Here are some example lines:
+
+* To just describe the sequence, but no variant:
+
+    ```sequence1    .    .    this is a description of sequence1```
+
+  ie columns 2 and 3 just have dots.
+
+
+* A nucleotide variant:
+
+    ```sequence2    n    A42G   description of variant```
+
+  ie the wild type is an A at position 42 and we are interested
+  if there is a G at that position.
+
+* An amino acid variant
+
+    ```sequence3   p    I10L  .```
+
+  ie the wild type is an I at position 10 of the amino acid
+  sequence. We are interested in when a mutation causes it
+  to change to an L. In this example, no description has
+  been given.
+
+
+### Reference sequence names
+
+When the ARIBA pipeline is run, it must give each cluster a
+name. It takes everything up to the first dot (.) of the
+name of the representative sequence for that cluster, as
+chosen by cd-hit. For example, if the representative is
+called "abc.123" then the cluster will be called "abc".
