@@ -63,7 +63,7 @@ The meaning of the columns in `report.tsv` is as follows.
 
 
 If a gene is assembled with no variants then there will be one row for that gene,
-with information only in columns 1-11 and the remaining columns are dots.
+with information only in columns 1-11 (and possibly 29) and the remaining columns are dots.
 Otherwise, there is one row per variant.
 If you want a short summary of genes present and the corresponding flags, run:
 
