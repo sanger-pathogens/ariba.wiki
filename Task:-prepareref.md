@@ -65,6 +65,9 @@ for these sequences (eg looking for non-synonymous amino acid changes).
 At least one of these files must be supplied so
 that `preparef` is given at least one sequence to work with.
 
+The sequence names must be unique across all three files (or however many
+files are used).
+
 
 ### Metadata
 
