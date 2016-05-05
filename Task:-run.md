@@ -33,7 +33,7 @@ The meaning of the columns in `report.tsv` is as follows.
 |------------------------|-------------|
 | 1.  ref_name           | name of reference sequence chosen from cluster |
 | 2.  ref_type           | type of reference sequence (presence/absence, variants only, noncoding) |
-| 3.  flag               | cluster [[flag|Task:-flag]] |
+| 3.  flag               | cluster flag |
 | 4.  reads              | number of reads in this cluster |
 | 5.  cluster            | name of cluster |
 | 6.  ref_len            | length of reference sequence |
