@@ -12,9 +12,9 @@ for example 27, run:
 The output is:
 
     Meaning of flag 27
-    [X] gene_assembled
-    [X] gene_assembled_into_one_contig
-    [ ] gene_region_assembled_twice
+    [X] assembled
+    [X] assembled_into_one_contig
+    [ ] region_assembled_twice
     [X] complete_orf
     [X] unique_contig
     [ ] scaffold_graph_bad
@@ -22,6 +22,7 @@ The output is:
     [ ] variants_suggest_collapsed_repeat
     [ ] hit_both_strands
     [ ] has_nonsynonymous_variants
+    [ ] ref_seq_choose_fail
 
 An `X` means that part of the flag is true. In this example,
 flag 27 is an ideal result - the gene was assembled into one unique
@@ -31,7 +32,7 @@ contig with a complete open reading frame.
 The meanings are as follows:
 
 
-* **gene_assembled:** the assembly is compared to the reference sequence
+* **assembled:** the assembly is compared to the reference sequence
   using nucmer.
   If at least 95% of the reference sequence has nucmer matches to the
   assembly, then gene_assembled is true.
@@ -40,12 +41,12 @@ The meanings are as follows:
   Note that this says nothing about _how many_ contigs represent the gene
   (see gene_assembled_into_one_contig)
 
-* **gene_assembled_into_one_contig:** this is set to true if gene_assembled
+* **assembled_into_one_contig:** this is set to true if gene_assembled
   is true, and also there is a single contig with a nucmer match that covers 
   at least 95% of the reference sequence. Note that there could still be
   other contigs that match the reference (see gene_region_assembled_twice).
 
-* **gene_region_assembled_twice:** this is set to true if more than 3% of
+* **region_assembled_twice:** this is set to true if more than 3% of
   the reference sequence has more than one match to the assembly.
   The 3% cutoff can be changed with the option `--unique_threshold`.
 
@@ -84,3 +85,7 @@ The meanings are as follows:
   has the variant type (the reference could have the wild type
   or the variant type).
 
+
+* **ref_seq_choose_fail:** this is set to true if something
+  went wrong when trying to find the closest reference sequence
+  within a cluster.
