@@ -1,6 +1,6 @@
 # Task: run
 
-This runs the main ARIBA loca lassembly pipeline.
+This runs the main ARIBA local lassembly pipeline.
 
 Assuming `ariba prepareref` has been run, with the output directory called
 `ref`, run the pipeline with 
@@ -11,52 +11,78 @@ where the `reads_1.fq`, `reads_2.fq` are the names of the forwards and
 reverse paired reads files. The reads files can be in any format
 that is compatible with bowtie2 (in particular, gzipped).
 
-Important: ARIBA assumes that read _N_ in the file `reads_1.fq` is the mate of read _N_ in the file `reads_2.fq`.
+Important: ARIBA assumes that read _N_ in the file `reads_1.fq` is the
+mate of read _N_ in the file `reads_2.fq`.
 All output files will be put in a new directory called `out_dir`.
 
 To see all the options, use `--help`:
 
     ariba run --help
 
-## Output
+## Report file
 
-A summary of ARIBA's findings can be found in the file `report.tsv` (or the same information is written to the Excel file `report.xls`, if you prefer). There is at least one row per gene that had reads mapped to it. The meaning of the columns is as follows:
+The most important file is `report.tsv`. This is a filtered
+version of the complete file `report.all.tsv`, which has at least one row
+per reference sequence that had reads mapped to it (see the task
+[[reportfilter|Task:-reportfilter]] for more details on the filtering).
 
-| Column            | description |
-|-------------------|-------------|
-| 1. gene           | Name of gene from reference input FASTA file |
-| 2. flag           | Number encoding assembly outcome (see below for explanation) |
-| 3. reads          | Number of reads in the cluster
-| 4. cluster        | Cluster number that gene came from |
-| 5. gene_len       | Length of reference gene in nucleotides |
-| 6. assembled      | Number of nucleotides of gene assembled | 
-| 7. pc_ident       | Percent identity of gene and scaffold |
-| 8. var_type       | Type of variant between gene and assembly |
-| 9. var_effect     | Effect of variant |
-| 10. new_aa        | New amino acid(s) in the assembled gene |
-| 11. gene_start    | Position of nucleotide in reference gene where variant starts |
-| 12. gene_end      | Position of nucleotide in reference gene where variant ends |
-| 13. gene_nt       | Nucleotide in reference gene |
-| 14. scaffold      | Name of assembly scaffold |
-| 15. scaff_len     | Length of scaffold |
-| 16. scaff_start   | Position of nucleotide in scaffold where variant starts |
-| 17. scaff_end     | Position of nucleotide in scaffold where variant ends |
-| 18. scaff_nt      | Nucleotide in scaffold |
-| 19. read_depth    | Read depth on scaffold, as called by samtools mpileup |
-| 20. alt_bases     | ALT bases reported by samtools/bcftools on the scaffold |
-| 21. ref_alt_depth | Read depth of alternative alleles from column 20, reported by samtools/bcftools |
-
-If a gene is assembled with no variants then there will be one row for that gene, with information only in columns 1, 2 and 3. Otherwise, there is one row per variant. If you want a short summary of genes present and the corresponding flags, run:
-
-    cut -f1,2 report.tsv | uniq
-
-ARIBA currently keeps all files relating to assembly in the output directory. There is one directory per gene that had any reads mapped to it. This may change in future and most files will be deleted unless the user requests for them to be left on disk. The files likely to be of most use are:
-* `assembly.fa` - a FASTA file of the assembly of the gene
-* `assembly.reads_mapped.bam` - a sorted indexed BAM file of reads mapped to the assembly
-* `reads_1.fq`, `reads_2.fq` - FASTA files of the reads and their mates that mapped to the reference gene
-* `gene.reads_mapped.bam` - sorted indexed BAM file of reads mapped to the reference gene.
+The meaning of the columns in `report.tsv` is as follows.
 
 
+| Column                 | Description |
+|------------------------|-------------|
+| 1.  ref_name           | name of reference sequence chosen from cluster |
+| 2.  ref_type           | type of reference sequence (presence/absence, variants only, noncoding) |
+| 3.  flag               | cluster [[flag|Task:-flag]] |
+| 4.  reads              | number of reads in this cluster |
+| 5.  cluster            | name of cluster |
+| 6.  ref_len            | length of reference sequence |
+| 7.  ref_base_assembled | number of reference nucleotides assembled by this contig |
+| 8.  pc_ident           | %identity between reference sequence and contig |
+| 9.  ctg                | name of contig matching reference |
+| 10. ctg_len            | length of contig |
+| 11. ctg_cov            | mean mapped read depth of this contig |
+| 12. known_var          | is this a known SNP from reference metadata? 1|0 |
+| 13. var_type           | The type of variant. Currently only SNP supported |
+| 14. var_seq_type       | Variant sequence type. if known_var=1, n|p for nucleotide or protein |
+| 15. known_var_change   | if known_var=1, the wild/variant change, eg I42L |
+| 16. has_known_var      | if known_var=1, 1|0 for whether or not the assembly has the variant |
+| 17. ref_ctg_change     | amino acid or nucleotide change between reference and contig, eg I42L |
+| 18. ref_ctg_effect     | effect of change between reference and contig, eg SYS, NONSYN (amino acid changes only) |
+| 19. ref_start          | start position of variant in contig |
+| 20. ref_end            | end position of variant in contig |
+| 21. ref_nt             | nucleotide(s) in contig at variant position |
+| 22. ctg_start          | start position of variant in contig |
+| 23. ctg_end            | end position of variant in contig |
+| 24. ctg_nt             | nucleotide(s) in contig at variant position |
+| 25. smtls_total_depth  | total read depth at variant start position in contig, reported by mpileup |
+| 26. smtls_alt_nt       | alt nucleotides on contig, reported by mpileup |
+| 27. smtls_alt_depth    | alt depth on contig, reported by mpileup |
+| 28. var_description    | description of variant from reference metdata |
+| 29. free_text          | other free text about reference sequence, from reference metadata |
 
 
+If a gene is assembled with no variants then there will be one row for that gene,
+with information only in columns 1-11 and the remaining columns are dots.
+Otherwise, there is one row per variant.
+If you want a short summary of genes present and the corresponding flags, run:
 
+    cut -f1,3 report.tsv | uniq
+
+
+## Other files
+
+The other files written to the output directory are as follows.
+
+* `assembled_seqs.fa.gz`. This is a gzipped FASTA of the assembled
+  sequences. During assembly, the sequence flanking each reference sequence
+  is assembled, but in this file only the parts of the contigs that match
+  the reference sequences are kept.
+
+* `log.clusters.gz`. Detailed logging is kept for the progress of
+  each cluster. This is a gzipped file containing all the logging
+  information.
+
+* `version_info.txt`. This contains detailed information on the
+  versions of ARIBA and its dependencies. It is the output of running
+  the task [[version|Task:-version]].
