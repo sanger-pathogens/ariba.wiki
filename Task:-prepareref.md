@@ -81,7 +81,9 @@ be used for non-coding sequences.
 
 3. Variant change, of the form \<wild type\>\<position\>\<variant type\>,
 for example K10L.
-Should be "." if column two is also ".".
+Should be "." if column two is also ".". The reference sequence must
+have either the wild type or variant type at the given position, otherwise
+the variant will be removed during sanity checks.
 
 4. Free text that can be used to describe the sequence and/or the
 variant. Put a "." if you do not want to provide a description.
