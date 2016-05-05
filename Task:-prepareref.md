@@ -50,7 +50,7 @@ provided.
 ARIBA will look for these genes in the
 input reads and report any that it finds.
 
-2. Variants only genes, using the options `--varonly`.
+2. Variants only genes, using the option `--varonly`.
 These should have variant details specified
 in the metadata file (see below). ARIBA reports whenever it finds
 the given variants in these genes. If you supply a variants only
