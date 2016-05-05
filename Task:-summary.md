@@ -1,12 +1,141 @@
 # Task: summary
 
-This summarises the results from one or more runs of ARIB.
-It makes a csv file that can be viewed in your favourite
-spreadsheet program. It also makes files that can be viewed with Phandago.
+This summarises the results from one or more runs of ARIBA.
 
-Report files can be summarised using
+The usage is
 
     ariba summary out in.report.1.tsv in.report.2.tsv ...
 
-To be completed: explanation of the output format.
+where `in.report.1.tsv`, `in.report.2.tsv ...` is a list of report
+files made by separate runs of ARIBA.
 
+It makes three output files:
+
+* `out.csv`. This is a csv file that can be viewed in your favourite
+spreadsheet program.
+
+* `out.phandango.{csv,tre}`. These are two files that allow you
+to view the results in
+[Phandango](http://jameshadfield.github.io/phandango/).
+They can be drag-and-dropped straight into Phandango.
+
+
+By default, the output is minimal. It contains one column per
+cluster and one row per sample,
+with a "yes" or "no" as to whether or not each
+sample has resistance to that cluster. You can exactly control what is
+output, or use the option `--preset` to use one of several preset
+combinations. In order of increasing number of columns, the values
+that can be used with `--preset` are: minimal, cluster_small,
+cluster_all, cluster_known_vars, all, all_no_filter.
+
+
+Continue reading for an explanation of all the columns that can be reported.
+
+
+## Tuning the output
+
+### Cluster columns
+
+There can be up to six columns output per cluster:
+
+1. **assembled**: this is one of "no", "fragmented", "yes", "yes_nonunique",
+   depending on the [[flag|Task:-flag]]. It is determined as follows:
+
+   * If either flag bits `assembly_fail` or `ref_seq_choose_fail` are
+   true, or if `assembled` is not true, then it is set to "no".
+
+   * Otherwise, if `assembled_into_one_contig` is true, and also
+     it is a non-coding sequence or `complete_orf` is true, then it
+     is set to "yes" or "yes_nonunique", depending on more flags.
+
+     "yes" is used if `unique_contig` is true, and these are false:
+     `variants_suggest_collapsed_repeat`, `hit_both_strands`,
+     `region_assembled_twice`. Otherwise, "yes_nonunique" is used.
+
+   * If none of the above is satisfied, then it is called "fragmented".
+     
+2. **has_res:** this is either "yes" or "no". It is set to "yes"
+   if the assembled column is "yes" or "yes_nonunique", and in the
+   case of a variants-only gene it must also have a known variant.
+   Otherwise it is set to "no".
+
+
+3. **ref_seq:** this is set to the name of the closest reference
+   sequence for each sample. Set to "NA" if assembled is "no".
+
+4. **pct_id:** this is the percent identity of the contig that
+   has the largest value in the `ref_base_assembled` column
+   of the report. Set to "NA" if assembled is "no".
+
+5. **known_var:** "yes" or "no" depending on whether or not the
+   sample has a known variant. Set to "NA" if assembled is "no".
+
+
+6. **novel_var:** "yes" or "no" depending on whether or not the
+   sample has a novel variant (ie now specified in the original
+   metadata). Set to "NA" if assembled is "no".
+
+
+Which of the six columns are output is controlled
+using the option `--cluster_cols`. Provide a comma-separated list
+of the names that you want in the output. For example:
+
+    --cluster_cols assembled,has_res,known_var
+
+would report the three columns assembled, has_res and known_var.
+
+
+### Variant columns
+
+ARIBA identifies two types of variants. By default no details of
+individual variants are not reported.
+
+* known variants, ie those that were specified in the metdata,
+  can be output using `--known_vars y`.
+
+* novel variants, ie differences between the assembly and the
+  reference that are not in the metadata, can be output
+  using `--novel_vars y`.
+
+
+### Column and row filtering
+
+By default, any row or column that only contains "no" or "NA" is
+removed. This filtering can be changed using the options
+`--col_filter n` and `--row_filter n`.
+
+
+## Presets
+
+Preset combinations of the columns to output are available using
+the `--preset` option. The default is `--preset minimal`.
+Using `--preset` will override the options
+`--cluster_cols`, `--col_filter`, `--row_filter`,
+`--known_vars`, and `--novel_vars`.
+
+
+The cluster columns are set follows depending on the preset:
+
+
+| Preset               | Value of `--cluster_cols`                              |
+|----------------------|--------------------------------------------------------|
+| `minimal`            | `has_res`                                              |
+| `cluster_small`      | `assembled,has_res,ref_seq,known_var`                  |
+| `cluster_all`        | `assembled,has_res,ref_seq,pct_id,known_var,novel_var` |
+| `cluster_known_vars` | `assembled,has_res,ref_seq,pct_id,known_var,novel_var` |
+| `all`                | `assembled,has_res,ref_seq,pct_id,known_var,novel_var` |
+| `all_no_filter`      | `assembled,has_res,ref_seq,pct_id,known_var,novel_var` |
+
+
+and the other values used are:
+
+
+| Preset               | `known_vars` | `novel_vars` | `row_filter` | `col_filter` |
+|----------------------|--------------|--------------|--------------|--------------|
+| `minimal`            |    `n`       |     `n`      |     `n`      |    `n`       |
+| `cluster_small`      |    `n`       |     `n`      |     `n`      |    `n`       |
+| `cluster_all`        |    `n`       |     `n`      |     `n`      |    `n`       |
+| `cluster_known_vars` |    `y`       |     `n`      |     `n`      |    `n`       |
+| `all`                |    `y`       |     `y`      |     `n`      |    `n`       |
+| `all_no_filter`      |    `y`       |     `y`      |     `y`      |    `y`       |
