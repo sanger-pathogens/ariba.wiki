@@ -46,7 +46,7 @@ The meaning of the columns in `report.tsv` is as follows.
 | 13. var_type           | The type of variant. Currently only SNP supported |
 | 14. var_seq_type       | Variant sequence type. if known_var=1, n|p for nucleotide or protein |
 | 15. known_var_change   | if known_var=1, the wild/variant change, eg I42L |
-| 16. has_known_var      | if known_var=1, 1|0 for whether or not the assembly has the variant |
+| 16. has_known_var      | if known_var=1, 1 or 0 for whether or not the assembly has the variant |
 | 17. ref_ctg_change     | amino acid or nucleotide change between reference and contig, eg I42L |
 | 18. ref_ctg_effect     | effect of change between reference and contig, eg SYS, NONSYN (amino acid changes only) |
 | 19. ref_start          | start position of variant in contig |
