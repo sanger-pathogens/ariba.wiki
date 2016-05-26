@@ -46,6 +46,7 @@ The tasks are:
 * [[reportfilter|Task:-reportfilter]]: Filter `report.tsv` file
 * [[summary|Task:-summary]]: Summarise multiple reports made by `run`
 * [[flag|Task:-flag]]: Translate the meaning of a flag output by the pipeline
+* [[aln2meta|Task:-aln2meta]]: Make metadata input to preparef, using multialignment and SNPs
 * [[test|Task:-test]]: Run on a small test dataset
 * [[version|Task:-version]]: Print versions and exit
 
