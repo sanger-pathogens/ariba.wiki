@@ -145,7 +145,7 @@ which can be used as input to `ariba prepareref` like this:
 and then `ariba run` can be run as normal.
 
 
-### More than one set of multiple alignments
+## More than one set of multiple alignments
 
 It is possible to use more than one set of multiple alignments, eg you
 have several genes, each of which have multiple alleles and SNPs of interest.
