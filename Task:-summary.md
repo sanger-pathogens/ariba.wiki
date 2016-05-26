@@ -93,17 +93,17 @@ Whether or not they are shown is controlled using the option
 `--var_cols`, in a similar way to `--cluster_cols`. Provide
 a comma-separated list of any of the following four values:
 
-1. **groups**: if some of variants were assigned to groups
+1. **groups:** if some of variants were assigned to groups
    when prepareref was run, then this option will output
    one column per variant group.
 
 
-2. **grouped**: show each variant that was assigned to a group.
+2. **grouped:** show each variant that was assigned to a group.
 
-3. **ungrouped**: show each known (ie present in the input metadata)
+3. **ungrouped:** show each known (ie present in the input metadata)
    variants that was not assigned to a group.
 
-4. **novel**: show each variant that does not match any known
+4. **novel:** show each variant that does not match any known
    variant.
 
 
@@ -127,8 +127,7 @@ removed. This filtering can be changed using the options
 Preset combinations of the columns to output are available using
 the `--preset` option. The default is `--preset minimal`.
 Using `--preset` will override the options
-`--cluster_cols`, `--col_filter`, `--row_filter`,
-`--known_vars`, and `--novel_vars`.
+`--cluster_cols`, `--var_cols`, `--col_filter`, and `--row_filter`.
 
 
 The cluster columns are set follows depending on the preset:
