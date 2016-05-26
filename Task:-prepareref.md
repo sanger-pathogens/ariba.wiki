@@ -72,7 +72,7 @@ files are used).
 ### Metadata
 
 There is an optional metadata file. This must be tab-delimited and
-consists of four columns:
+consists of five columns:
 
 1. Sequence name. This must match the name used in the FASTA file.
 
@@ -88,7 +88,15 @@ Should be "." if column two is also ".". The reference sequence must
 have either the wild type or variant type at the given position, otherwise
 the variant will be removed during sanity checks.
 
-4. Free text that can be used to describe the sequence and/or the
+4. Variants can be put into groups. This is the group name for this
+variant. To not put it into a group, use ".". This can be useful when
+summarising across several runs. Suppose there are two alleles for a gene,
+both of which confer the same resistance if they have a particular SNP.
+Putting those SNPs in the same group allows ARIBA to track them as
+a group and simply report whether each sample has any variant from the group
+at the summary stage.
+
+5. Free text that can be used to describe the sequence and/or the
 variant. Put a "." if you do not want to provide a description.
 
 More than one line can be used for each reference sequence, for
@@ -98,26 +106,27 @@ Here are some example lines:
 
 * To just describe the sequence, but no variant:
 
-    ```sequence1    .    .    this is a description of sequence1```
+    ```sequence1    .    .    .    this is a description of sequence1```
 
-  ie columns 2 and 3 just have dots.
+  ie columns 2, 3 and 4 just have dots.
 
 
 * A nucleotide variant:
 
-    ```sequence2    n    A42G   description of variant```
+    ```sequence2    n    A42G   group1    description of variant```
 
   ie the wild type is an A at position 42 and we are interested
-  if there is a G at that position.
+  if there is a G at that position. We have put the variant into
+  a group called "group1".
 
 * An amino acid variant
 
-    ```sequence3   p    I10L  .```
+    ```sequence3   p    I10L  .    .```
 
   ie the wild type is an I at position 10 of the amino acid
   sequence. We are interested in when a mutation causes it
-  to change to an L. In this example, no description has
-  been given.
+  to change to an L. In this example, no description and
+  no group have been given.
 
 
 ### Reference sequence and cluster names
