@@ -14,7 +14,7 @@ For example, to use 2 threads:
 It should run to completion with these files in the newly-created
 output directory `out/`:
 
-    assembled_seqs.fa.gz  report.tsv
-    log.clusters.gz       version_info.txt
-    report.all.tsv
+    assembled_genes.fa.gz    report.all.tsv
+    assembled_seqs.fa.gz     report.tsv
+    log.clusters.gz          version_info.txt
 
