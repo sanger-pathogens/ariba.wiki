@@ -26,7 +26,12 @@ Run local assemblies and call variants
 
 Summarise data from several runs (in this case 3)
 
-    ariba summary out.summary report1.tsv report2.tsv report3.tsv
+    ariba summary out.summary out.run1/report1.tsv out.run2/report2.tsv out.run3/report3.tsv
+
+View the results in 
+[Phandango](http://jameshadfield.github.io/phandango/)
+by dragging and dropping the files `out.summary.phnadango.tre` and
+`out.summary.phandango.csv` into the Phandago window.
 
 
 # Tasks
