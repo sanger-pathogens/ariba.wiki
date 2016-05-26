@@ -9,7 +9,9 @@ Assuming `ariba prepareref` has been run, with the output directory called
 
 where the `reads_1.fq`, `reads_2.fq` are the names of the forwards and
 reverse paired reads files. The reads files can be in any format
-that is compatible with bowtie2 (in particular, gzipped).
+that is compatible with 
+[bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/manual.shtml)
+(in particular, gzipped).
 
 Important: ARIBA assumes that read _N_ in the file `reads_1.fq` is the
 mate of read _N_ in the file `reads_2.fq`.
