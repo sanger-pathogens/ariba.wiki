@@ -15,7 +15,7 @@ The output is:
     [X] assembled
     [X] assembled_into_one_contig
     [ ] region_assembled_twice
-    [X] complete_orf
+    [X] complete_gene
     [X] unique_contig
     [ ] scaffold_graph_bad
     [ ] assembly_fail
@@ -26,7 +26,8 @@ The output is:
 
 An `X` means that part of the flag is true. In this example,
 flag 27 is an ideal result - the gene was assembled into one unique
-contig with a complete open reading frame.
+contig with a complete gene (starts with a start codon, and the only
+stop codon is at the end).
 
 
 The meanings are as follows:
@@ -50,10 +51,13 @@ The meanings are as follows:
   the reference sequence has more than one match to the assembly.
   The 3% cutoff can be changed with the option `--unique_threshold`.
 
-* **complete_orf:** this is set to true if there is a match to the full
-  length of the reference sequence, and the matching sequence in the
-  assembly is an open reading frame. This will never be set if
-  the reference is a non-coding sequence.
+* **complete_gene:** if there is a match to the full
+  length of the reference sequence, or if the match is not quite
+  complete, then ARIBA will try to extend it to the nearest start and
+  stop codons. If this is successful, and the only stop codon is at the
+  end of the inferred gene sequence, then complete_gene is set
+  to true.
+  This will never be set if the reference is a non-coding sequence.
 
 * **unique_contig:** this is set to true if there is exactly one contig
   in the assembly that has nucmer matches to the reference sequence.
@@ -73,7 +77,8 @@ The meanings are as follows:
   calls any variants in any position that matches to the reference
   gene, then this is set to true. It suggests that the assembly
   has collapsed more than one sequence down into one sequence, hence
-  the reads suggesting variants.
+  the reads suggesting variants. Alternatively, this could be caused
+  by a mixed input sample.
 
 * **hit_both_strands:** this means there is a contig that has two
   (or more) matches to the reference, but the matches are in
