@@ -1,6 +1,6 @@
 # Task: run
 
-This runs the main ARIBA local lassembly pipeline.
+This runs the main ARIBA local assembly pipeline.
 
 Assuming `ariba prepareref` has been run, with the output directory called
 `ref`, run the pipeline with 
@@ -75,6 +75,14 @@ If you want a short summary of genes present and the corresponding flags, run:
 ## Other files
 
 The other files written to the output directory are as follows.
+
+* `assembled_genes.fa.gz`. This is a gzipped FASTA file of assembled
+  gene sequences. It does not contain non-coding sequences (those are
+  in `assembled_seqs.fa.gz`), only genes. When comparing a local assembly
+  to a gene, mismatches near the end of the gene can cause the alignment
+  to be too short. ARIBA tries to extend the match by looking for start
+  and stop codons. The extended sequences are in this file.
+  The not extended sequences are in `assembled_seqs.fa.gz`.
 
 * `assembled_seqs.fa.gz`. This is a gzipped FASTA of the assembled
   sequences. During assembly, the sequence flanking each reference sequence
