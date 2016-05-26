@@ -129,12 +129,15 @@ Here are some example lines:
   no group have been given.
 
 
-### Reference sequence and cluster names
+## Reference sequence and cluster names
 
 When the ARIBA pipeline is run, it must give each cluster a
 name. It takes everything up to the first dot (.) of the
 name of the representative sequence for that cluster, as
-chosen by cd-hit. For example, if the representative is
-called "abc.123" then the cluster will be called "abc".
+chosen by cd-hit. It then adds ".n", ".p", or ".v" for
+non-coding, presence/absence and non-coding sequences.
+For example, if the representative is
+called "abc.123", and is a non-coding sequence,
+then the cluster will be called "abc.n".
 If this would lead to non-unique names, then .1, .2, .3
 etc is appended to the cluster names.
