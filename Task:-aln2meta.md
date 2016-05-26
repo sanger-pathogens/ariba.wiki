@@ -76,10 +76,10 @@ following two SNPs confer antibiotic resistance:
 2. F2E in sequence seq4
 
 ARIBA can be used to identify the corresponding SNPs in any of the sequences.
-The second required file is a TSV file conatining information on these
+The second required file is a TSV file containing information on these
 SNPs. It must have four columns:
 
-1. Sequence name. Must exaclt match a sequence the multialignment FASTA file.
+1. Sequence name. Must exactly match a sequence the multialignment FASTA file.
 
 2. The SNP, for example A2D.
 
