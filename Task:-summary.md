@@ -27,7 +27,7 @@ sample has resistance to that cluster. You can exactly control what is
 output, or use the option `--preset` to use one of several preset
 combinations. In order of increasing number of columns, the values
 that can be used with `--preset` are: minimal, cluster_small,
-cluster_all, cluster_known_vars, all, all_no_filter.
+cluster_all, cluster_var_groups, cluster_known_vars, all, all_no_filter.
 
 
 Continue reading for an explanation of all the columns that can be reported.
@@ -165,6 +165,7 @@ and the row/column filtering options used are:
 | `minimal`            |     `y`      |    `y`       |
 | `cluster_small`      |     `y`      |    `y`       |
 | `cluster_all`        |     `y`      |    `y`       |
+| `cluster_var_groups` |     `y`      |    `y`       |
 | `cluster_known_vars` |     `y`      |    `y`       |
 | `all`                |     `y`      |    `y`       |
 | `all_no_filter`      |     `n`      |    `n`       |
