@@ -88,15 +88,31 @@ would report the three columns assembled, has_res and known_var.
 
 ### Variant columns
 
-ARIBA identifies two types of variants. By default no details of
-individual variants are not reported.
+There are four types of variant columns that can be reported.
+Whether or not they are shown is controlled using the option
+`--var_cols`, in a similar way to `--cluster_cols`. Provide
+a comma-separated list of any of the following four values:
 
-* known variants, ie those that were specified in the metdata,
-  can be output using `--known_vars y`.
+1. **groups**: if some of variants were assigned to groups
+   when prepareref was run, then this option will output
+   one column per variant group.
 
-* novel variants, ie differences between the assembly and the
-  reference that are not in the metadata, can be output
-  using `--novel_vars y`.
+
+2. **grouped**: show each variant that was assigned to a group.
+
+3. **ungrouped**: show each known (ie present in the input metadata)
+   variants that was not assigned to a group.
+
+4. **novel**: show each variant that does not match any known
+   variant.
+
+
+For example:
+
+    --var_cols groups,ungrouped
+
+would report the variant groups, plus the individual known variants
+that were not assigned to groups.
 
 
 ### Column and row filtering
@@ -123,19 +139,32 @@ The cluster columns are set follows depending on the preset:
 | `minimal`            | `has_res`                                              |
 | `cluster_small`      | `assembled,has_res,ref_seq,known_var`                  |
 | `cluster_all`        | `assembled,has_res,ref_seq,pct_id,known_var,novel_var` |
+| `cluster_var_groups` | `assembled,has_res,ref_seq,pct_id,known_var,novel_var` |
 | `cluster_known_vars` | `assembled,has_res,ref_seq,pct_id,known_var,novel_var` |
 | `all`                | `assembled,has_res,ref_seq,pct_id,known_var,novel_var` |
 | `all_no_filter`      | `assembled,has_res,ref_seq,pct_id,known_var,novel_var` |
 
 
-and the other values used are:
+The variant columns are set as follows depending on the preset:
+
+| Preset               | Value of `--var_cols`                                  |
+|----------------------|--------------------------------------------------------|
+| `minimal`            | None                                                   |
+| `cluster_small`      | None                                                   |
+| `cluster_all`        | None                                                   |
+| `cluster_var_groups` | `groups`                                               |
+| `cluster_known_vars` | `groups,grouped,ungrouped`                             |
+| `all`                | `groups,grouped,ungrouped,novel`                       |
+| `all_no_filter`      | `groups,grouped,ungrouped,novel`                       |
 
 
-| Preset               | `known_vars` | `novel_vars` | `row_filter` | `col_filter` |
-|----------------------|--------------|--------------|--------------|--------------|
-| `minimal`            |    `n`       |     `n`      |     `n`      |    `n`       |
-| `cluster_small`      |    `n`       |     `n`      |     `n`      |    `n`       |
-| `cluster_all`        |    `n`       |     `n`      |     `n`      |    `n`       |
-| `cluster_known_vars` |    `y`       |     `n`      |     `n`      |    `n`       |
-| `all`                |    `y`       |     `y`      |     `n`      |    `n`       |
-| `all_no_filter`      |    `y`       |     `y`      |     `y`      |    `y`       |
+and the row/column filtering options used are:
+
+| Preset               | `row_filter` | `col_filter` |
+|----------------------|--------------|--------------|
+| `minimal`            |     `y`      |    `y`       |
+| `cluster_small`      |     `y`      |    `y`       |
+| `cluster_all`        |     `y`      |    `y`       |
+| `cluster_known_vars` |     `y`      |    `y`       |
+| `all`                |     `y`      |    `y`       |
+| `all_no_filter`      |     `n`      |    `n`       |
