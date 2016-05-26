@@ -4,7 +4,9 @@ ARIBA outputs all the information it found in the file `report.all.tsv`, when
 using the task [[`run`|Task:-run]].
 There is more information in this file than you will likely want to see.
 The `reportfilter` task filters this file by removing lines that are
-unlinkely to be of interest.
+unlinkely to be of interest. For example, a cluster may have only a few
+reads because of some spurious read mapping, which means the assembly
+fails. Such a report line would be removed.
 
 During `ariba run`, the file `report.all.tsv` has `reportfilter` run on it
 using the default settings to make the file `report.tsv`. This is probably
