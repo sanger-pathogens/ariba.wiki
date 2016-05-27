@@ -46,7 +46,7 @@ There can be up to six columns output per cluster:
    true, or if `assembled` is not true, then it is set to "no".
 
    * Otherwise, if `assembled_into_one_contig` is true, and also
-     it is a non-coding sequence or `complete_orf` is true, then it
+     it is a non-coding sequence or `complete_gene` is true, then it
      is set to "yes" or "yes_nonunique", depending on more flags.
 
      "yes" is used if `unique_contig` is true, and these are false:
