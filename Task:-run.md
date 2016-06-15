@@ -44,7 +44,7 @@ The meaning of the columns in `report.tsv` is as follows.
 | 9.  ctg                | name of contig matching reference |
 | 10. ctg_len            | length of contig |
 | 11. ctg_cov            | mean mapped read depth of this contig |
-| 12. known_var          | is this a known SNP from reference metadata? 1|0 |
+| 12. known_var          | is this a known SNP from reference metadata? 1 or 0 |
 | 13. var_type           | The type of variant. Currently only SNP supported |
 | 14. var_seq_type       | Variant sequence type. if known_var=1, n or p for nucleotide or protein |
 | 15. known_var_change   | if known_var=1, the wild/variant change, eg I42L |
