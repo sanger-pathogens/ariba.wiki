@@ -73,7 +73,7 @@ There can be up to six columns output per cluster:
 
 
 6. **novel_var:** "yes" or "no" depending on whether or not the
-   sample has a novel variant (ie now specified in the original
+   sample has a novel variant (ie not specified in the original
    metadata). Set to "NA" if assembled is "no".
 
 
