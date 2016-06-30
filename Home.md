@@ -19,7 +19,10 @@ Please see the [readme](https://github.com/sanger-pathogens/ariba) from the ARIB
 # Synopsis
 
 Get reference data (in this example, from
-[CARD](https://card.mcmaster.ca/), but others are available or
+[CARD](https://card.mcmaster.ca/), but we also support
+[argannot](http://en.mediterranee-infection.com/article.php?laref=283%26titre=arg-annot),
+[resfinder](https://cge.cbs.dtu.dk//services/ResFinder/), and
+[VFDB](http://www.mgc.ac.cn/VFs/), or
 you can provide your own).
 
     ariba getref card out.card
