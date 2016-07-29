@@ -140,7 +140,7 @@ seq2 aligns to a gap in seq1, so it gets ignored for seq1 (but included for the 
 The aln2meta command above outputs three files,
 which can be used as input to `ariba prepareref` like this:
 
-    prepareref --varonly out.fa --cdhit_clusters out.cluster --metadata out.tsv out.prepareref
+    prepareref -f out.fa -m out.tsv --cdhit_clusters out.cluster out.prepareref
 
 and then `ariba run` can be run as normal.
 
@@ -164,7 +164,8 @@ Then cat the relevant files together and run prepareref:
     cat out*tsv > all.tsv
     cat out*cluster > all.cluster
 
-    ariba prepareref --varonly all.fa --cdhit_clusters all.cluster --metadata all.tsv out.prepareref
+    ariba prepareref -f all.fa -m all.tsv --cdhit_clusters all.cluster out.prepareref
 ```
 
+(or you could not cat the files, and instead use `-f` and `-m` once for each file),
 and finally `ariba run` can be run as normal.
