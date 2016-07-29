@@ -10,31 +10,29 @@ There are no options, just run it like this:
 If all is well, the output should be similar to this:
 
 <pre>
-ARIBA version: 1.0.0
+ARIBA version: 2.0.0
 
 External dependencies:
-bcftools    1.2 /usr/bin/bcftools
-bowtie2 2.2.8   /usr/bin/bowtie2
-cdhit   4.6 /usr/bin/cd-hit-est
-gapfiller   v1-11_Final /usr/GapFiller_v1-11_linux-x86_64/GapFiller.pl
-nucmer  3.1 /usr/bin/nucmer
-r   3.0.2   /usr/bin/Rscript
-samtools    1.2 /usr/bin/samtools
-spades  3.6.0   python2 /usr/bin/spades.py
-sspace  Basic_v2.0_linux    /usr/bin/SSPACE-BASIC-2.0_linux-x86_64/SSPACE_Basic_v2.0.pl
+bcftools	1.3	/home/ubuntu/bin/bcftools
+bowtie2	2.2.9	/home/ubuntu/bin/bowtie2
+cdhit	4.6	/home/ubuntu/bin/cd-hit-est
+cdhit2d	4.6	/home/ubuntu/bin/cd-hit-est-2d
+mash	1.1	/home/ubuntu/bin/mash
+nucmer	3.1	/usr/bin/nucmer
+samtools	1.3	/home/ubuntu/bin/samtools
 
 External dependencies OK: True
 
 Python version:
-3.4.0 (default, Apr 11 2014, 13:05:11)
-[GCC 4.8.2]
+3.5.1+ (default, Mar 30 2016, 22:46:26)
+[GCC 5.3.1 20160330]
 
 Python packages:
-ariba   1.0.0   /usr/local/lib/python3.4/dist-packages/ariba/__init__.py
-openpyxl    2.2.3   /usr/local/lib/python3.4/dist-packages//openpyxl/__init__.py
-pyfastaq    3.12.1  /usr/local/lib/python3.4/dist-packages/pyfastaq/__init__.py
-pymummer    0.7.1   /usr/local/lib/python3.4/dist-packages/pymummer/__init__.py
-pysam   0.8.3   /usr/local/lib/python3.4/dist-packages/pysam/__init__.py
+ariba	2.0.0	/home/ubuntu/.local/lib/python3.5/site-packages/ariba/__init__.py
+dendropy	4.1.0	/home/ubuntu/.local/lib/python3.5/site-packages/dendropy/__init__.py
+pyfastaq	3.12.1	/home/ubuntu/.local/lib/python3.5/site-packages/pyfastaq/__init__.py
+pymummer	0.7.1	/home/ubuntu/.local/lib/python3.5/site-packages/pymummer/__init__.py
+pysam	0.9.1.4	/home/ubuntu/.local/lib/python3.5/site-packages/pysam/__init__.py
 
 Python packages OK: True
 
