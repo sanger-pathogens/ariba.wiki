@@ -10,9 +10,10 @@ using the task [[`getref`|Task:-getref]].
 file. Inconsistent/bad data will be removed and reported
 in log files.
 
-2. Run cd-hit on the sequences that pass stage 1.
-
-3. Run bowtie2-build on the cluster representatives from cd-hit.
+2. Run cd-hit on the sequences that pass stage 1. An independent
+run of cd-hit is carried out for each the four groups of reference sequences:
+non-coding and variant only, non-coding and presence absence, gene and
+vairant only, gene and presence/absence.
 
 The output directory it makes is then used as input to
 the task `run`.
@@ -34,61 +35,72 @@ used as input to the task [[`run`|Task:-run]].
 
 The usage is:
 
-    ariba prepareref --presabs file.fa --varonly file2.fa \
-       --noncoding file3.fa  --metadata metadata.tsv out_dir
+    ariba prepareref -f file.fa -m metadata.tsv out_dir
 
-where the meaning of the input files is described below.
+where the reference sequences are in the FASTA file `file.fa`, and
+their associated metadata is in `metadata.tsv`. Every sequence in
+the FASTA file must have at least one corresponding entry in the
+metadata file.
 
 
 ### Reference sequences
 
-There are three types of reference sequences that can be used,
-provided in three separate FASTA files. At least one must be
-provided.
+Reference sequences can either be non-coding or genes (but must
+always be nucleotide sequences). Gene sequences will have extra
+analysis performed, for example looking for non-synonymous amino
+acid changes.
 
-1. Presence/absence genes, using the option `--presabs`.
-ARIBA will look for these genes in the
-input reads and report any that it finds.
+Additionally, reference sequences can be either of:
 
-2. Variants only genes, using the option `--varonly`.
-These should have variant details specified
+1. Presence/absence sequences. ARIBA will look for these sequences
+in the input reads and report any that it finds.
+
+2. Variants only sequences. These should have known variant details specified
 in the metadata file (see below). ARIBA reports whenever it finds
-the given variants in these genes. If you supply a variants only
-gene, but no variant, then the gene will be removed during
+the given variants in these sequences. If you supply a variants only
+sequence, but no variant, then the sequence will be removed during
 sanity checks.
 
-3. Non-coding sequences, using the option `--noncoding`.
-These are arbitrary sequences that
-do not have to be coding. Any gene-related analysis is skipped
-for these sequences (eg looking for non-synonymous amino acid changes).
+In case you have sequences and metadata split over multiple files, the
+options `-f` and `-m` can be specified more than once. For example:
 
-At least one of these files must be supplied so
-that `preparef` is given at least one sequence to work with.
+    ariba prepareref -f in.1.fa -f in.2.fa -f in.3.fa \
+        -m meta.1.tsv -m meta.2.tsv output_directory
 
-The sequence names must be unique across all three files (or however many
-files are used).
+Each sequence must have associated metadata in one (or more) of the
+metadata files - it does not matter which file. For example, a sequence
+in file `in.1.fa` must have metadata in `meta.1.tsv` or
+`meta.2.tsv` (or in both) - it does not have to be in `meta.1.tsv`.
+
+The sequence names must be unique across all input files.
+Sequence names in the FASTA file(s) must match exactly to the names
+in the metadata.
 
 
 ### Metadata
 
-There is an optional metadata file. This must be tab-delimited and
-consists of five columns:
+A metadata file must be tab-delimited and
+consist of six columns:
 
 1. Sequence name. This must match the name used in the FASTA file.
 
-2. Variant type. Must be one of "p" for protein, "n" for
-nucleotide, or "." if this line is not describing a variant.
-Currently only SNPs are supported. "p" should be used for
-presence/absence genes and for variants-only genes. "n" should
-be used for non-coding sequences.
+2. A `0` or `1` to indicate whether or not this is a gene.
+Use `0` for a non-coding sequence and `1` for a gene.
 
-3. Variant change, of the form \<wild type\>\<position\>\<variant type\>,
-for example K10L.
-Should be "." if column two is also ".". The reference sequence must
-have either the wild type or variant type at the given position, otherwise
-the variant will be removed during sanity checks.
+3. A `0` or `1` to indicate if this is a presence/absence sequence
+or a variants only sequence. Use `0` for presence/absence and `1`
+for variants only.
 
-4. Variants can be put into groups. This is the group name for this
+4. If this line is describing a variant, put it here in the form
+\<wild type\>\<position\>\<variant type\>, for example K10L.
+Put a "." if this line is not describing a variant.
+The reference sequence must have either the wild type or variant type
+at the given position, otherwise the variant will be removed during sanity checks.
+If the sequence is a gene (`1` in column 2), this is taken to be an amino acid change.
+If the sequence is non-coding (`0` in column 2), this is taken to be
+a nucleotide change.
+
+5. Variants can be put into groups. This is the group name for this
 variant. To not put it into a group, use ".". This can be useful when
 summarising across several runs. Suppose there are two alleles for a gene,
 both of which confer the same resistance if they have a particular SNP.
@@ -96,7 +108,7 @@ Putting those SNPs in the same group allows ARIBA to track them as
 a group and simply report whether each sample has any variant from the group
 at the summary stage.
 
-5. Free text that can be used to describe the sequence and/or the
+6. Free text that can be used to describe the sequence and/or the
 variant. Put a "." if you do not want to provide a description.
 
 More than one line can be used for each reference sequence, for
@@ -106,38 +118,52 @@ Here are some example lines:
 
 * To just describe the sequence, but no variant:
 
-    ```sequence1    .    .    .    this is a description of sequence1```
+    ```sequence1    1    0    .    .    this is a description of sequence1```
 
-  ie columns 2, 3 and 4 just have dots.
-
+  ie this is a presence/absence gene and we are simply giving a description,
+  not a variant.
 
 * A nucleotide variant:
 
-    ```sequence2    n    A42G   group1    description of variant```
+    ```sequence2    0    0    A42G   group1    description of variant```
 
-  ie the wild type is an A at position 42 and we are interested
-  if there is a G at that position. We have put the variant into
+
+  ie this is a non-coding sequence where  the wild type is an A at position 42
+  and we are interested if there is a G at that position. We have put the variant into
   a group called "group1".
 
-* An amino acid variant
+* An amino acid variant in a gene
 
-    ```sequence3   p    I10L  .    .```
+    ```sequence3   1    1    I10L  .    .```
 
   ie the wild type is an I at position 10 of the amino acid
-  sequence. We are interested in when a mutation causes it
-  to change to an L. In this example, no description and
+  sequence. The 1 in column 3 indicates that it is a variants-only
+  gene, which means we are only interested in the given amino acid
+  change. In this example, no description and
   no group have been given.
 
 
 ## Reference sequence and cluster names
 
 When the ARIBA pipeline is run, it must give each cluster a
-name. It takes everything up to the first dot (.) of the
-name of the representative sequence for that cluster, as
-chosen by cd-hit. It then adds ".n", ".p", or ".v" for
-non-coding, presence/absence and non-coding sequences.
-For example, if the representative is
-called "abc.123", and is a non-coding sequence,
-then the cluster will be called "abc.n".
-If this would lead to non-unique names, then .1, .2, .3
-etc is appended to the cluster names.
+name. This is the method used to name the clusters:
+
+1. Gather everything up to the first dot (.) in the name of each
+sequence in the cluster.
+
+2. If everything in (1) is the same, use that name. Otherwise, look
+for a common prefix for everything in (1). If there is a common prefix,
+then use it, but add "-" on the end of the common prefix.
+
+3. If there was no common prefix, take the most common string from (1),
+and add "+" on the end to indicate there were other names.
+
+However, cluster names must be at least 3 characters long. If everthing
+above fails, then the cluster is simply called "cluster".
+To avoid non-unique cluster names, -1, -2, -3
+etc is appended to the cluster names where necessary.
+
+When downloading a supported reference using `getref`, we attempt
+to name the sequences in such a way as to result in "sensible" cluster names.
+This usually works, however, there are always a few sequence names where
+we cannot automatically determine a sensible name.
