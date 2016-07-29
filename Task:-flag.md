@@ -21,7 +21,7 @@ The output is:
     [ ] assembly_fail
     [ ] variants_suggest_collapsed_repeat
     [ ] hit_both_strands
-    [ ] has_nonsynonymous_variants
+    [ ] has_variant
     [ ] ref_seq_choose_fail
 
 An `X` means that part of the flag is true. In this example,
@@ -84,10 +84,13 @@ The meanings are as follows:
   (or more) matches to the reference, but the matches are in
   opposite orientations.
 
-* **has_nonsynonymous_variants:** this is set to true if there
-  is any nonsynonymous variant between the assembly and the reference.
+* **has_variant:** this is set to true if there
+  is any variant between the assembly and the reference. For a
+  noncoding sequence, this means any nucleotide change. For a gene,
+  this means any non-synonymous change.
   Except that a known variant is only counted when the assembly
-  has the variant type (the reference could have the wild type
+  has the variant type, as opposed to the wild type
+  (bear in mind that the reference could have the wild type
   or the variant type).
 
 
