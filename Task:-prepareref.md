@@ -21,9 +21,9 @@ the task `run`.
 ## Using downloaded data
 
 Assuming `ariba getref` was run with the output files prefix
-`getref.out`, then run `prepareref` like this:
+`getref_out`, then run `prepareref` like this:
 
-    ariba prepareref --ref_prefix getref.out prepareref.out
+    ariba prepareref -f getref_out.fa -m getref_out.tsv prepareref.out
 
 to make a new directory called `prepareref.out`, which can be 
 used as input to the task [[`run`|Task:-run]].
