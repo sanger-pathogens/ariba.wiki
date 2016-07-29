@@ -29,7 +29,7 @@ you can provide your own).
 
 Prepare reference data for ARIBA
 
-    ariba prepareref --ref_prefix out.card out.card.prepareref
+    ariba prepareref -f out.card.fa -m out.card.tsv out.card.prepareref
 
 Run local assemblies and call variants
 
