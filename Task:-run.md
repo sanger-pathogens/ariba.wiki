@@ -90,6 +90,9 @@ The other files written to the output directory are as follows.
   is assembled, but in this file only the parts of the contigs that match
   the reference sequences are kept.
 
+* `assemblies.fa.gz`. This is a gzipped FASTA file of the assemblies.
+  It contains the complete, unedited, contigs.
+
 * `log.clusters.gz`. Detailed logging is kept for the progress of
   each cluster. This is a gzipped file containing all the logging
   information.
