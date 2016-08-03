@@ -53,6 +53,7 @@ The tasks are:
 
 * [[getref|Task:-getref]]: Download reference data
 * [[prepareref|Task:-prepareref]]: Prepare reference data for running the pipeline
+* [[refquery|Task:-refquery]]: Get cluster or sequence info from prepareref output
 * [[run|Task:-run]]: Run the ARIBA local assembly pipeline
 * [[reportfilter|Task:-reportfilter]]: Filter `report.tsv` file
 * [[summary|Task:-summary]]: Summarise multiple reports made by `run`
