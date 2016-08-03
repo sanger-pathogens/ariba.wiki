@@ -6,8 +6,8 @@ using the task [[`getref`|Task:-getref]].
 
 `prepareref` will do the following:
 
-1. Sanity check the input fasta file(s) and (if present) metadata
-file. Inconsistent/bad data will be removed and reported
+1. Sanity check the input fasta file(s) and metadata
+file(s). Inconsistent/bad data will be removed and reported
 in log files.
 
 2. Run cd-hit on the sequences that pass stage 1. An independent
