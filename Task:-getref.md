@@ -6,6 +6,8 @@ This downloads a reference dataset from one of:
   PMID: [24145532](http://www.ncbi.nlm.nih.gov/pubmed/24145532)
 * [CARD](https://card.mcmaster.ca/).
   PMID: [23650175](http://www.ncbi.nlm.nih.gov/pubmed/23650175)
+* [plasmidfinder](https://cge.cbs.dtu.dk/services/PlasmidFinder/)
+  PMID: [24777092](http://www.ncbi.nlm.nih.gov/pubmed/24777092)
 * [resfinder](https://cge.cbs.dtu.dk//services/ResFinder/).
   PMID: [22782487](http://www.ncbi.nlm.nih.gov/pubmed/22782487)
 * [VFDB](http://www.mgc.ac.cn/VFs/).
