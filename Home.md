@@ -21,6 +21,7 @@ Please see the [readme](https://github.com/sanger-pathogens/ariba) from the ARIB
 Get reference data (in this example, from
 [CARD](https://card.mcmaster.ca/), but we also support
 [argannot](http://en.mediterranee-infection.com/article.php?laref=283%26titre=arg-annot),
+[plasmidfinder](https://cge.cbs.dtu.dk/services/PlasmidFinder/),
 [resfinder](https://cge.cbs.dtu.dk//services/ResFinder/), and
 [VFDB](http://www.mgc.ac.cn/VFs/), or
 you can provide your own).
