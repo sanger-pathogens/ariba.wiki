@@ -21,7 +21,7 @@ The usage is:
 
     ariba getref reference_name output_prefix
 
-where `reference_name` is one of: `argannot`, `card`, `resfinder`, `vfdb`.
+where `reference_name` is one of: `argannot`, `card`, `plasmidfinder`, `resfinder`, `vfdb`.
 
 For example, to download the CARD data:
 
