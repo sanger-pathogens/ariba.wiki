@@ -41,7 +41,7 @@ Summarise data from several runs (in this case 3)
 
 View the results in 
 [Phandango](http://jameshadfield.github.io/phandango/)
-by dragging and dropping the files `out.summary.phnadango.tre` and
+by dragging and dropping the files `out.summary.phandango.tre` and
 `out.summary.phandango.csv` into the Phandago window.
 
 
