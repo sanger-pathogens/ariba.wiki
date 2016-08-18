@@ -46,7 +46,7 @@ There can be up to six columns output per cluster:
    "yes", "yes_nonunique",
    depending on the [[flag|Task:-flag]]. Please see
    [[here|The-assembled-column-from-ariba-summary]] for how it is
-   calculated.
+   determined.
 
 2. **match:** this is either "yes" or "no". It is set to "yes"
    if the assembled column is "yes" or "yes_nonunique", and in the
