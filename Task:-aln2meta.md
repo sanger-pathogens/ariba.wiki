@@ -96,15 +96,9 @@ seq4	F2E	group2	Description of F2E.group2
 
 ### Run aln2meta
 
-Usually, ARIBA runs cdhit to cluster the reference sequences. But in this
-case, the sequences should all belong to the same cluster. However, we
-need to choose which of the sequences should be the "representative" sequence
-of the cluster (so we are faking a run of cdhit). In this example, we will
-choose seq3.
-
 Run aln2meta like this:
 
-    ariba aln2meta seqs.aln.fa snps.tsv coding seq3 out
+    ariba aln2meta seqs.aln.fa snps.tsv coding out
 
 where:
 
@@ -116,8 +110,6 @@ sequences
 * `coding`, because these are coding sequences. For non-coding sequences,
   use `noncoding` instead, and the SNPs should be nucleotide SNPs, as
   opposed to amino acids.
-
-* `seq3` is the name of the cluster representative sequence
 
 * `out` is the prefix of the names of the output files.
 
@@ -152,9 +144,9 @@ have several genes, each of which have multiple alleles and SNPs of interest.
 Run aln2meta once for each gene/set of alleles. For example:
 
 ```
-    ariba aln2meta seqs.aln.1.fa snps.1.tsv coding seq1.x out1
-    ariba aln2meta seqs.aln.2.fa snps.2.tsv coding seq2.y out2
-    ariba aln2meta seqs.aln.3.fa snps.3.tsv coding seq3.z out3
+    ariba aln2meta seqs.aln.1.fa snps.1.tsv coding out1
+    ariba aln2meta seqs.aln.2.fa snps.2.tsv coding out2
+    ariba aln2meta seqs.aln.3.fa snps.3.tsv coding out3
 ```
 
 Then cat the relevant files together and run prepareref:
