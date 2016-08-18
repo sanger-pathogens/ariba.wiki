@@ -27,9 +27,13 @@ Assuming `ariba getref` was run with the output files prefix
     ariba prepareref -f getref_out.fa -m getref_out.tsv prepareref.out
 
 to make a new directory called `prepareref.out`, which can be 
-used as input to the task [[`run`|Task:-run]].
+used as input to the task [[`run`|Task:-run]]. For example, to
+get and use ARG-ANNOT data:
 
+    ariba getref argannot getref.out
+    ariba prepareref -f getref.out.fa -m getref.out.tsv prepareref.out
 
+and the new directory `preareref.out` can be used as input to `ariba run`.
 
 ## User-provided data
 
