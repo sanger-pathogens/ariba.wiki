@@ -42,22 +42,12 @@ Continue reading for an explanation of all the columns that can be reported.
 
 There can be up to six columns output per cluster:
 
-1. **assembled**: this is one of "no", "fragmented", "yes", "yes_nonunique",
-   depending on the [[flag|Task:-flag]]. It is determined as follows:
+1. **assembled**: this is one of "no", "fragmented", "interrupted",
+   "yes", "yes_nonunique",
+   depending on the [[flag|Task:-flag]]. Please see
+   [[here|The-assembled-column-from-ariba-summary]] for how it is
+   calculated.
 
-   * If either flag bits `assembly_fail` or `ref_seq_choose_fail` are
-   true, or if `assembled` is not true, then it is set to "no".
-
-   * Otherwise, if `assembled_into_one_contig` is true, and also
-     it is a non-coding sequence or `complete_gene` is true, then it
-     is set to "yes" or "yes_nonunique", depending on more flags.
-
-     "yes" is used if `unique_contig` is true, and these are false:
-     `variants_suggest_collapsed_repeat`, `hit_both_strands`,
-     `region_assembled_twice`. Otherwise, "yes_nonunique" is used.
-
-   * If none of the above is satisfied, then it is called "fragmented".
-     
 2. **match:** this is either "yes" or "no". It is set to "yes"
    if the assembled column is "yes" or "yes_nonunique", and in the
    case of a variants-only gene it must also have a known variant.
