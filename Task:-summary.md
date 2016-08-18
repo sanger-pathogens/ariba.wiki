@@ -17,7 +17,9 @@ spreadsheet program.
 * `out.phandango.{csv,tre}`. These are two files that allow you
 to view the results in
 [Phandango](http://jameshadfield.github.io/phandango/).
-They can be drag-and-dropped straight into Phandango.
+They can be drag-and-dropped straight into Phandango. Note that ARIBA
+makes a rough tree, using the contents of the CSV file. You may
+wish to provide your own tree file to Phandango.
 
 
 By default, the output is minimal. It contains one column per
