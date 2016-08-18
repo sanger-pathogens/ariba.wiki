@@ -81,31 +81,32 @@ would report the three columns assembled, match and known_var.
 
 ### Variant columns
 
-There are four types of variant columns that can be reported.
-Whether or not they are shown is controlled using the option
-`--var_cols`, in a similar way to `--cluster_cols`. Provide
-a comma-separated list of any of the following four values:
+By default, variants are not reported when running summary.
+There are three types of variant columns that can be reported.
+The reporting of variants can be switched on using any of
+the options `--v_groups`, `--known_variants`, and
+`--novel_variants`.
 
-1. **groups:** if some of variants were assigned to groups
-   when prepareref was run, then this option will output
-   one column per variant group.
+* **`--v_groups`**: this only applies if you allocated
+  the variants to groups, eg when running
+  [[aln2meta|Task:-aln2meta]]. Otherwise, you can ignore
+  this option. If it is used, it will output a column
+  for each group, showing whether or not each sample has any
+  variant from that group.
+
+* **`--known_variants`**: output a column per variant,
+  showing whether or not each sample has it. This applies
+  to variants that ARIBA is already aware of because they
+  were provided in the original metadata when running
+  [[prepareref|Task:-prepareref]].
+
+* **`--novel_variants`**: this is the same as
+  `--known_variants` except novel variants are reported,
+  ie any variants found that were not given in the original
+  metadata.
 
 
-2. **grouped:** show each variant that was assigned to a group.
 
-3. **ungrouped:** show each known (ie present in the input metadata)
-   variants that was not assigned to a group.
-
-4. **novel:** show each variant that does not match any known
-   variant.
-
-
-For example:
-
-    --var_cols groups,ungrouped
-
-would report the variant groups, plus the individual known variants
-that were not assigned to groups.
 
 
 ### Column and row filtering
