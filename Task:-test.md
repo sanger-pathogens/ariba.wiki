@@ -7,7 +7,7 @@ Run it like this:
     ariba test out
 
 It should run to completion with these files in the newly-created
-output directory `out/`:
+output directory `out/OUT/`:
 
     assemblies.fa.gz         report.all.tsv
     assembled_genes.fa.gz    report.tsv
