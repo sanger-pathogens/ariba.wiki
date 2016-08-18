@@ -31,7 +31,7 @@ You can exactly control what is
 output, or use the option `--preset` to use one of several preset
 combinations. In order of increasing number of columns, the values
 that can be used with `--preset` are: minimal, cluster_small,
-cluster_all, cluster_var_groups, cluster_known_vars, all, all_no_filter.
+cluster_all, cluster_var_groups, all, all_no_filter.
 
 
 Continue reading for an explanation of all the columns that can be reported.
@@ -122,44 +122,33 @@ removed. This filtering can be changed using the options
 Preset combinations of the columns to output are available using
 the `--preset` option. The default is `--preset minimal`.
 Using `--preset` will override the options
-`--cluster_cols`, `--var_cols`, `--col_filter`, and `--row_filter`.
+`--cluster_cols`, `--v_groups`, `--known_variants`, `--novel_variants`,
+`--col_filter`, and `--row_filter`.
 
 
 The cluster columns are set follows depending on the preset:
 
 
-| Preset               | Value of `--cluster_cols`                              |
-|----------------------|--------------------------------------------------------|
-| `minimal`            | `match`                                                |
+| Preset               | Value of `--cluster_cols`                            |
+|----------------------|------------------------------------------------------|
+| `minimal`            | `match`                                              |
 | `cluster_small`      | `assembled,match,ref_seq,known_var`                  |
 | `cluster_all`        | `assembled,match,ref_seq,pct_id,known_var,novel_var` |
 | `cluster_var_groups` | `assembled,match,ref_seq,pct_id,known_var,novel_var` |
-| `cluster_known_vars` | `assembled,match,ref_seq,pct_id,known_var,novel_var` |
 | `all`                | `assembled,match,ref_seq,pct_id,known_var,novel_var` |
 | `all_no_filter`      | `assembled,match,ref_seq,pct_id,known_var,novel_var` |
 
 
-The variant columns are set as follows depending on the preset:
+The variant options and row/column filtering are
+set as follows depending on the preset:
 
-| Preset               | Value of `--var_cols`                                  |
-|----------------------|--------------------------------------------------------|
-| `minimal`            | None                                                   |
-| `cluster_small`      | None                                                   |
-| `cluster_all`        | None                                                   |
-| `cluster_var_groups` | `groups`                                               |
-| `cluster_known_vars` | `groups,grouped,ungrouped`                             |
-| `all`                | `groups,grouped,ungrouped,novel`                       |
-| `all_no_filter`      | `groups,grouped,ungrouped,novel`                       |
+| Preset               | `--v_groups`, `--known_variants`, `--novel_variants`   | `row_filter` | `col_filter` |
+|----------------------|--------------------------------------------------------|--------------|--------------|
+| `minimal`            | (none used)                                            |     `y`      |    `y`       |
+| `cluster_small`      | (none used)                                            |     `y`      |    `y`       |
+| `cluster_all`        | (none used)                                            |     `y`      |    `y`       |
+| `cluster_var_groups` | `--v_groups`                                           |     `y`      |    `y`       |
+| `all`                | `--v_groups --known_variants --novel_variants`         |     `y`      |    `y`       |
+| `all_no_filter`      | `--v_groups --known_variants --novel_variants`         |     `n`      |    `n`       |
 
 
-and the row/column filtering options used are:
-
-| Preset               | `row_filter` | `col_filter` |
-|----------------------|--------------|--------------|
-| `minimal`            |     `y`      |    `y`       |
-| `cluster_small`      |     `y`      |    `y`       |
-| `cluster_all`        |     `y`      |    `y`       |
-| `cluster_var_groups` |     `y`      |    `y`       |
-| `cluster_known_vars` |     `y`      |    `y`       |
-| `all`                |     `y`      |    `y`       |
-| `all_no_filter`      |     `n`      |    `n`       |
