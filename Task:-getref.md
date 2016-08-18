@@ -12,6 +12,8 @@ This downloads a reference dataset from one of:
   PMID: [22782487](http://www.ncbi.nlm.nih.gov/pubmed/22782487)
 * [VFDB](http://www.mgc.ac.cn/VFs/).
   PMID: [26578559](http://www.ncbi.nlm.nih.gov/pubmed/26578559)
+* [SRST2](https://github.com/katholt/srst2)'s version of ARG-ANNOT.
+  PMID: [25422674](http://www.ncbi.nlm.nih.gov/pubmed/25422674).
 
 If you use one of the above resources, please cite it.
 
@@ -21,7 +23,7 @@ The usage is:
 
     ariba getref reference_name output_prefix
 
-where `reference_name` is one of: `argannot`, `card`, `plasmidfinder`, `resfinder`, `vfdb`.
+where `reference_name` is one of: `argannot`, `card`, `plasmidfinder`, `resfinder`, `srst2_argannot`, `vfdb`.
 
 For example, to download the CARD data:
 
