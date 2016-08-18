@@ -18,7 +18,7 @@ Please see the [readme](https://github.com/sanger-pathogens/ariba) from the ARIB
 
 # Synopsis
 
-Get reference data (in this example, from
+Get reference data. In this example, from
 [CARD](https://card.mcmaster.ca/), but we also support several others
 (see [[getref|Task:-getref]] for a full list), or
 you can provide your own.
