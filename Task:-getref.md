@@ -2,7 +2,7 @@
 
 This downloads a reference dataset from one of:
 
-* [argannot](http://en.mediterranee-infection.com/article.php?laref=283%26titre=arg-annot).
+* [ARG-ANNOT](http://en.mediterranee-infection.com/article.php?laref=283%26titre=arg-annot).
   PMID: [24145532](http://www.ncbi.nlm.nih.gov/pubmed/24145532)
 * [CARD](https://card.mcmaster.ca/).
   PMID: [23650175](http://www.ncbi.nlm.nih.gov/pubmed/23650175)
