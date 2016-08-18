@@ -68,9 +68,9 @@ The meanings are as follows:
   graph, for example the end of contig A could join to the start
   of contig B or contig C, then scaffold_graph_bad is set to true.
 
-* **assembly_fail:** this is set when SPAdes fails to assemble the
-  reads. The most likely cause is a few reads spuriously mapped
-  to the reference sequence.
+* **assembly_fail:** this is set when the assembler producdes no
+  ouput. The most likely cause is a few reads spuriously mapped
+  to the reference sequence, whose depth is too low to assemble.
 
 * **variants_suggest_collapsed_repeat:** after mapping the reads back
   to the assembly, variants are called using samtools. If samtools
