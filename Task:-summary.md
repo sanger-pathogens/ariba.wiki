@@ -19,7 +19,8 @@ to view the results in
 [Phandango](http://jameshadfield.github.io/phandango/).
 They can be drag-and-dropped straight into Phandango. Note that ARIBA
 makes a rough tree, using the contents of the CSV file. You may
-wish to provide your own tree file to Phandango.
+wish to provide your own tree file to Phandango and stop ARIBA
+from making a tree with the `--no_tree` option.
 
 
 By default, the output is minimal. It contains one column per
