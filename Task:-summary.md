@@ -25,7 +25,8 @@ wish to provide your own tree file to Phandango.
 By default, the output is minimal. It contains one column per
 cluster and one row per sample,
 with a "yes" or "no" as to whether or not each
-sample has resistance to that cluster. You can exactly control what is
+sample has a match (as described below) to that cluster.
+You can exactly control what is
 output, or use the option `--preset` to use one of several preset
 combinations. In order of increasing number of columns, the values
 that can be used with `--preset` are: minimal, cluster_small,
