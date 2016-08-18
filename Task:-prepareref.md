@@ -35,7 +35,24 @@ get and use ARG-ANNOT data:
 
 and the new directory `preareref.out` can be used as input to `ariba run`.
 
-## User-provided data
+
+## User-provided data - FASTA only
+
+If you have a file of genes called `in.fasta`, the usage is:
+
+    ariba prepareref --all_coding yes -f in.fasta out_dir
+
+or if all the sequences are non-coding:
+
+    ariba prepareref --all_coding no -f in.fasta out_dir
+
+If you have a mix of genes and non-coding sequences, or
+associated variants of interest, this
+information must be supplied in a metadata file. See the
+next section.
+
+
+## User-provided data - FASTA and metadata
 
 The usage is:
 
