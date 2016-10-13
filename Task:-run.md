@@ -29,36 +29,37 @@ The meaning of the columns in `report.tsv` is as follows.
 
 | Column                 | Description |
 |------------------------|-------------|
-| 1.  ref_name           | name of reference sequence chosen from cluster |
-| 2.  gene               | 1=gene, 0=non-coding (same as metadata column 2) |
-| 3.  var_only           | 1=variant only, 0=presence/absence (same as metadata column 3) |
-| 4.  flag               | cluster flag |
-| 5.  reads              | number of reads in this cluster |
-| 6.  cluster            | name of cluster |
-| 7.  ref_len            | length of reference sequence |
-| 8.  ref_base_assembled | number of reference nucleotides assembled by this contig |
-| 9.  pc_ident           | %identity between reference sequence and contig |
-| 10. ctg                | name of contig matching reference |
-| 11. ctg_len            | length of contig |
-| 12. ctg_cov            | mean mapped read depth of this contig |
-| 13. known_var          | is this a known SNP from reference metadata? 1 or 0 |
-| 14. var_type           | The type of variant. Currently only SNP supported |
-| 15. var_seq_type       | Variant sequence type. if known_var=1, n or p for nucleotide or protein |
-| 16. known_var_change   | if known_var=1, the wild/variant change, eg I42L |
-| 17. has_known_var      | if known_var=1, 1 or 0 for whether or not the assembly has the variant |
-| 18. ref_ctg_change     | amino acid or nucleotide change between reference and contig, eg I42L |
-| 19. ref_ctg_effect     | effect of change between reference and contig, eg SYS, NONSYN (amino acid changes only) |
-| 20. ref_start          | start position of variant in contig |
-| 21. ref_end            | end position of variant in contig |
-| 22. ref_nt             | nucleotide(s) in contig at variant position |
-| 23. ctg_start          | start position of variant in contig |
-| 24. ctg_end            | end position of variant in contig |
-| 25. ctg_nt             | nucleotide(s) in contig at variant position |
-| 26. smtls_total_depth  | total read depth at variant start position in contig, reported by mpileup |
-| 27. smtls_alt_nt       | alt nucleotides on contig, reported by mpileup |
-| 28. smtls_alt_depth    | alt depth on contig, reported by mpileup |
-| 29. var_description    | description of variant from reference metdata |
-| 30. free_text          | other free text about reference sequence, from reference metadata |
+| 1.  ariba_ref_name     | ariba name of reference sequence chosen from cluster (needs to rename to stop some tools breaking) |
+| 2.  ref_name           | original name of reference sequence chosen from cluster, before renaming | 
+| 3.  gene               | 1=gene, 0=non-coding (same as metadata column 2) |
+| 4.  var_only           | 1=variant only, 0=presence/absence (same as metadata column 3) |
+| 5.  flag               | cluster flag |
+| 6.  reads              | number of reads in this cluster |
+| 7.  cluster            | name of cluster |
+| 8.  ref_len            | length of reference sequence |
+| 9.  ref_base_assembled | number of reference nucleotides assembled by this contig |
+| 10.  pc_ident           | %identity between reference sequence and contig |
+| 11. ctg                | name of contig matching reference |
+| 12. ctg_len            | length of contig |
+| 13. ctg_cov            | mean mapped read depth of this contig |
+| 14. known_var          | is this a known SNP from reference metadata? 1 or 0 |
+| 15. var_type           | The type of variant. Currently only SNP supported |
+| 16. var_seq_type       | Variant sequence type. if known_var=1, n or p for nucleotide or protein |
+| 17. known_var_change   | if known_var=1, the wild/variant change, eg I42L |
+| 18. has_known_var      | if known_var=1, 1 or 0 for whether or not the assembly has the variant |
+| 19. ref_ctg_change     | amino acid or nucleotide change between reference and contig, eg I42L |
+| 20. ref_ctg_effect     | effect of change between reference and contig, eg SYS, NONSYN (amino acid changes only) |
+| 21. ref_start          | start position of variant in contig |
+| 22. ref_end            | end position of variant in contig |
+| 23. ref_nt             | nucleotide(s) in contig at variant position |
+| 24. ctg_start          | start position of variant in contig |
+| 25. ctg_end            | end position of variant in contig |
+| 26. ctg_nt             | nucleotide(s) in contig at variant position |
+| 27. smtls_total_depth  | total read depth at variant start position in contig, reported by mpileup |
+| 28. smtls_nts          | nucleotides on contig, as reported by mpileup. The first is the contig nucleotide |
+| 29. smtls_nts_depth    | depths on contig, as reported by mpileup. One number per nucleotide in the previous column |
+| 30. var_description    | description of variant from reference metdata |
+| 31. free_text          | other free text about reference sequence, from reference metadata |
 
 
 If a gene is assembled with no variants then there will be one row for that gene,
