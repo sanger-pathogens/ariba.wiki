@@ -53,7 +53,6 @@ The tasks are:
 * [[prepareref|Task:-prepareref]]: Prepare reference data for running the pipeline
 * [[refquery|Task:-refquery]]: Get cluster or sequence info from prepareref output
 * [[run|Task:-run]]: Run the ARIBA local assembly pipeline
-* [[reportfilter|Task:-reportfilter]]: Filter `report.tsv` file
 * [[summary|Task:-summary]]: Summarise multiple reports made by `run`
 * [[flag|Task:-flag]]: Translate the meaning of a flag output by the pipeline
 * [[aln2meta|Task:-aln2meta]]: Make metadata input to preparef, using multialignment and SNPs
