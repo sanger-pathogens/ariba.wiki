@@ -179,7 +179,7 @@ then use it, but add "-" on the end of the common prefix.
 3. If there was no common prefix, take the most common string from (1),
 and add "+" on the end to indicate there were other names.
 
-However, cluster names must be at least 3 characters long. If everthing
+However, cluster names must be at least 3 characters long. If everything
 above fails, then the cluster is simply called "cluster".
 To avoid non-unique cluster names, -1, -2, -3
 etc is appended to the cluster names where necessary.
