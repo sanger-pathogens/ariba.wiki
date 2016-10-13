@@ -23,11 +23,7 @@ To see all the options, use `--help`:
 
 ## Report file
 
-The most important file is `report.tsv`. This is a filtered
-version of the complete file `report.all.tsv`, which has at least one row
-per reference sequence that had reads mapped to it (see the task
-[[reportfilter|Task:-reportfilter]] for more details on the filtering).
-
+The most important file is `report.tsv`.
 The meaning of the columns in `report.tsv` is as follows.
 
 
