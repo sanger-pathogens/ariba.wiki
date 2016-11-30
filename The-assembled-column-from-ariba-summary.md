@@ -1,6 +1,6 @@
 The "assembled" column of the output from
 [[ariba summary|Task:-summary]] can be one of:
-no, fragmented, interrupted, yes_nonunique, or yes.
+no, partial, fragmented, interrupted, yes_nonunique, or yes.
 
 The flowchart below shows how it is calculated from
 the [[flag|Task:-flag]].
