@@ -59,6 +59,7 @@ The tasks are:
 * [[aln2meta|Task:-aln2meta]]: Make metadata input to preparef, using multialignment and SNPs
 * [[test|Task:-test]]: Run on a small test dataset
 * [[pubmlstspecies|Task:-pubmlstspecies]]: Get available species from PubMLST
+* [[pubmlstget|Task:-pubmlstget]]: Download data for one species from PubMLST
 * [[version|Task:-version]]: Print versions and exit
 
 
