@@ -9,6 +9,7 @@ user support is not provided at this time.
 # ARIBA: Antibiotic Resistance Identification By Assembly
 
 ARIBA is a tool that identifies anitbiotic resistance genes by running local assemblies.
+It can also be used for [[MLST calling|MLST-calling-with-ARIBA]].
 
 The input is a FASTA file of reference sequences (can be a mix of genes and noncoding sequences) and paired sequencing reads. ARIBA reports which of the reference sequences were found, plus detailed information on the quality of the assemblies and any variants between the sequencing reads and the reference sequences.
 
