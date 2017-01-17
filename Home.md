@@ -58,6 +58,7 @@ The tasks are:
 * [[flag|Task:-flag]]: Translate the meaning of a flag output by the pipeline
 * [[aln2meta|Task:-aln2meta]]: Make metadata input to preparef, using multialignment and SNPs
 * [[test|Task:-test]]: Run on a small test dataset
+* [[pubmlstspecies|Task:-pubmlstspecies]]: Get available species from PubMLST
 * [[version|Task:-version]]: Print versions and exit
 
 
