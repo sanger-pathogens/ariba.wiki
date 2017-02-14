@@ -23,7 +23,8 @@ To see all the options, use `--help`:
 
 ## Report file
 
-The most important file is `report.tsv`.
+The most important file is `report.tsv`, an example of which
+can be found [[here|docs/example_report.SRR980583.tsv]].
 The meaning of the columns in `report.tsv` is as follows.
 
 
