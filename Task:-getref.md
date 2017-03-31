@@ -16,6 +16,8 @@ This downloads a reference dataset from one of:
   PMID: [26578559](http://www.ncbi.nlm.nih.gov/pubmed/26578559)
 * [SRST2](https://github.com/katholt/srst2)'s version of ARG-ANNOT.
   PMID: [25422674](http://www.ncbi.nlm.nih.gov/pubmed/25422674).
+* [VirulenceFinder](https://cge.cbs.dtu.dk/services/VirulenceFinder/)
+  PMID: [24574290](http://www.ncbi.nlm.nih.gov/pubmed/24574290).
 
 If you use one of the above resources, please cite it.
 
