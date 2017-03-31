@@ -41,7 +41,7 @@ Continue reading for an explanation of all the columns that can be reported.
 
 ### Cluster columns
 
-There can be up to six columns output per cluster:
+There can be up to seven columns output per cluster:
 
 1. **assembled**: this is one of "no", "fragmented", "interrupted",
    "yes", "yes_nonunique",
@@ -62,16 +62,19 @@ There can be up to six columns output per cluster:
    has the largest value in the `ref_base_assembled` column
    of the report. Set to "NA" if assembled is "no".
 
-5. **known_var:** "yes" or "no" depending on whether or not the
+5. **ctg_cov:** same as 4, except this is
+   the mean read depth across the contig.
+
+6. **known_var:** "yes" or "no" depending on whether or not the
    sample has a known variant. Set to "NA" if assembled is "no".
 
 
-6. **novel_var:** "yes" or "no" depending on whether or not the
+7. **novel_var:** "yes" or "no" depending on whether or not the
    sample has a novel variant (ie not specified in the original
    metadata). Set to "NA" if assembled is "no".
 
 
-Which of the six columns are output is controlled
+Which of the seven columns are output is controlled
 using the option `--cluster_cols`. Provide a comma-separated list
 of the names that you want in the output. For example:
 
@@ -129,14 +132,14 @@ Using `--preset` will override the options
 The cluster columns are set follows depending on the preset:
 
 
-| Preset               | Value of `--cluster_cols`                            |
-|----------------------|------------------------------------------------------|
-| `minimal`            | `match`                                              |
-| `cluster_small`      | `assembled,match,ref_seq,known_var`                  |
-| `cluster_all`        | `assembled,match,ref_seq,pct_id,known_var,novel_var` |
-| `cluster_var_groups` | `assembled,match,ref_seq,pct_id,known_var,novel_var` |
-| `all`                | `assembled,match,ref_seq,pct_id,known_var,novel_var` |
-| `all_no_filter`      | `assembled,match,ref_seq,pct_id,known_var,novel_var` |
+| Preset               | Value of `--cluster_cols`                                    |
+|----------------------|--------------------------------------------------------------|
+| `minimal`            | `match`                                                      |
+| `cluster_small`      | `assembled,match,ref_seq,known_var`                          |
+| `cluster_all`        | `assembled,match,ref_seq,pct_id,ctg_cov,known_var,novel_var` |
+| `cluster_var_groups` | `assembled,match,ref_seq,pct_id,ctg_cov,known_var,novel_var` |
+| `all`                | `assembled,match,ref_seq,pct_id,ctg_cov,known_var,novel_var` |
+| `all_no_filter`      | `assembled,match,ref_seq,pct_id,ctg_cov,known_var,novel_var` |
 
 
 The variant options and row/column filtering are
