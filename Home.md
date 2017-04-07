@@ -55,6 +55,7 @@ The tasks are:
 * [[refquery|Task:-refquery]]: Get cluster or sequence info from prepareref output
 * [[run|Task:-run]]: Run the ARIBA local assembly pipeline
 * [[summary|Task:-summary]]: Summarise multiple reports made by `run`
+* [[micplot|Task:-micplot]]: Plot MIC data
 * [[flag|Task:-flag]]: Translate the meaning of a flag output by the pipeline
 * [[aln2meta|Task:-aln2meta]]: Make metadata input to preparef, using multialignment and SNPs
 * [[test|Task:-test]]: Run on a small test dataset
