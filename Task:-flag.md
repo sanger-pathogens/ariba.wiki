@@ -40,12 +40,12 @@ The meanings are as follows:
   The 95% is a default value that can be changed with the option
   `--assembled_threshold`.
   Note that this says nothing about _how many_ contigs represent the gene
-  (see gene_assembled_into_one_contig)
+  (see assembled_into_one_contig)
 
 * **assembled_into_one_contig:** this is set to true if gene_assembled
   is true, and also there is a single contig with a nucmer match that covers 
   at least 95% of the reference sequence. Note that there could still be
-  other contigs that match the reference (see gene_region_assembled_twice).
+  other contigs that match the reference (see region_assembled_twice).
 
 * **region_assembled_twice:** this is set to true if more than 3% of
   the reference sequence has more than one match to the assembly.
