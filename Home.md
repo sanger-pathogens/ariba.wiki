@@ -56,7 +56,7 @@ The tasks are:
 * [[run|Task:-run]]: Run the ARIBA local assembly pipeline
 * [[summary|Task:-summary]]: Summarise multiple reports made by `run`
 * [[micplot|Task:-micplot]]: Plot MIC data
-* [[flag|Task:-expandflag]]: Expands flag column of report file
+* [[expandflag|Task:-expandflag]]: Expands flag column of report file
 * [[flag|Task:-flag]]: Translate the meaning of a flag output by the pipeline
 * [[aln2meta|Task:-aln2meta]]: Make metadata input to preparef, using multialignment and SNPs
 * [[test|Task:-test]]: Run on a small test dataset
