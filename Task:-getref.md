@@ -36,3 +36,7 @@ For example, to download the CARD data:
 
 The output of `getref` is used as input to the task
 [[`prepareref`|Task:-prepareref]].
+
+## Options
+
+For CARD and MEGARes you can use the option `--version` to download a specific version of the database. If not used, then the latest version will be downloaded.
