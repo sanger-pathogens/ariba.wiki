@@ -30,6 +30,14 @@ Prepare reference data for ARIBA
 
     ariba prepareref -f out.card.fa -m out.card.tsv out.card.prepareref
 
+**Important:** if the previous command reported warnings about removed sequences or variants, please take notice of them!
+Inconsistent/bad data is removed and reported
+in log files. If this happens, a warning will be written to
+stderr. **It is important to check any removed sequences and/or
+variants. If you are missing a gene from your final output after running
+ARIBA, please check that it was not removed by `prepareref`.**
+
+
 Run local assemblies and call variants
 
     ariba run out.card.prepareref reads1.fastq reads2.fastq out.run
