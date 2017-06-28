@@ -155,3 +155,12 @@ set as follows depending on the preset:
 | `all_no_filter`      | `--v_groups --known_variants --novel_variants`         |     `n`      |    `n`       |
 
 
+## Other options
+
+The other options, not described above, are as follows:
+
+* `--no_tree`. This stops the tree being calculated, which can be quite slow.
+
+* `--min_id`. The Minimum percent identity to count as assembled. Default: 90.
+
+* `--only_clusters Cluster_names`. Only report data for the given comma-separated list of cluster names, eg: `cluster1,cluster2,cluster42`.
