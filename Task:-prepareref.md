@@ -8,7 +8,10 @@ using the task [[`getref`|Task:-getref]].
 
 1. Sanity check the input fasta file(s) and metadata
 file(s). Inconsistent/bad data will be removed and reported
-in log files.
+in log files. If this happens, a warning will be written to
+stderr. **It is important to check any removed sequences and/or
+variants. If you are missing a gene from your final output after running
+ARIBA, please check that it was not removed by `prepareref`.**
 
 2. Run cd-hit on the sequences that pass stage 1. An independent
 run of cd-hit is carried out for each the four groups of reference sequences:
