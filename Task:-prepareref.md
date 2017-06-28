@@ -188,3 +188,29 @@ When downloading a supported reference using `getref`, we attempt
 to name the sequences in such a way as to result in "sensible" cluster names.
 This usually works, however, there are always a few sequence names where
 we cannot automatically determine a sensible name.
+
+## Other options
+
+The following options affect the clustering using CD-HIT:
+
+* `--no_cdhit`. Using this will prevent clustering. Instead, each input sequence is put into its own "cluster". Incompatible with `--cdhit_clusters`.
+
+* `--cdhit_clusters FILENAME`. Use this to specify how the sequences should be clustered, instead of using CD-HIT. The file format is one cluster per line. Sequence names separated by whitespace. Incompatible with `--no_cdhit`.
+
+* `--cdhit_min_id FLOAT`. Sequence identity threshold (cd-hit option -c). Default: 0.9.
+  
+* `--cdhit_min_length FLOAT`. Length difference cutoff (cd-hit option -s). Default: 0.
+
+Miscellaneous options:
+
+* `--min_gene_length INT`. Minimum allowed length in nucleotides of reference genes. Genes shorter than this are removed. Default: 6.
+  
+* `--max_gene_length INT`. Maximum allowed length in nucleotides of reference genes. Genes longer than this are removed. Default: 10000.
+
+* `--genetic_code INT`. Number of genetic code to use. Currently supported 1,4,11. Default: 11.
+
+* `--force`. Overwrite output directory, if it already exists. Without this option, output directory must not already exist.
+
+* `--threads INT`. Number of threads (currently only applies to cdhit). Default: 1.
+
+* `--verbose`. Be verbose. Silent by default, unless there are errors.
