@@ -98,3 +98,28 @@ The other files written to the output directory are as follows.
 * `version_info.txt`. This contains detailed information on the
   versions of ARIBA and its dependencies. It is the output of running
   the task [[version|Task:-version]].
+
+
+## Options
+
+nucmer options:
+
+* `--nucmer_min_id INT`. Minimum alignment identity (the delta-filter -i option). Default: 90.
+* `--nucmer_min_len INT`.  Minimum alignment length (the delta-filter -l option). Default: 20.
+* `--nucmer_breaklen INT`. Value to use for `-breaklen` when running nucmer. Default: 200.
+
+Assembly options:
+
+* `--assembly_cov INT`. Target read coverage when sampling reads for assembly. The reads are randomly downsampled to the given coverage for assembly. If this option is more than the actual read coverage, then all reads are used for assembly. Default: 50.
+* `--min_scaff_depth INT`. Minimum number of read pairs needed as evidence for scaffold link between two contigs. Default: 10
+
+Other options:
+
+* `--threads INT`. Experimental. Number of threads. Will run clusters in parallel, but not minimap. Default: 1.
+* `--assembled_threshold FLOAT (between 0 and 1)`. If proportion of gene assembled (regardless of into how many contigs) is at least this value then the flag `gene_assembled is set`. Default: 0.95.
+* `--gene_nt_extend INT`.  Max number of nucleotides to extend ends of gene matches to look for start/stop codons. Default: 30.
+* `--unique_threshold FLOAT (between 0 and 1)`. If proportion of bases in gene assembled more than once is <= this value, then the flag `unique_contig` is set. Default: 0.03.
+* `--force`. Overwrite output directory, if it already exists
+* `--noclean`. Do not clean up intermediate files
+* `--tmp_dir TMP_DIR`. Existing directory in which to create a temporary directory used for local assemblies.
+* `--verbose`. Be verbose.
