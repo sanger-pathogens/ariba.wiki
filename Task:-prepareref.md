@@ -77,11 +77,15 @@ acid changes.
 Additionally, reference sequences can be either of:
 
 1. Presence/absence sequences. ARIBA will look for these sequences
-in the input reads and report any that it finds.
+in the input reads and report any that it finds, and also any variants between
+these sequences and the input reads.
 
 2. Variants only sequences. These should have known variant details specified
-in the metadata file (see below). ARIBA reports whenever it finds
-the given variants in these sequences. If you supply a variants only
+in the metadata file (see below). ARIBA reports only when it finds
+at least one of the given variants in each of these these sequences.
+If a sample has one of these sequences,
+but does not have one of the supplied variants, then it is not reported.
+If you supply a variants only
 sequence, but no variant, then the sequence will be removed during
 sanity checks.
 
