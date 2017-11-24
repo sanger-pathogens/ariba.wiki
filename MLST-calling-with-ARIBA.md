@@ -54,7 +54,7 @@ where the columns are as follows.
 4. pc: percent identity between the gene and assembly
 5. ctgs: number of contigs in the assembly
 6. depth: mean read depth of the contig(s)
-7. hetmin: minimum(second allele depth as a percent of total depth), across all identified heterozygous SNPs.
+7. hetmin: minimum(max allele depth as a percent of total depth), across all identified heterozygous SNPs. e.g. for the example below where the hets column is `30,10.25,10,5`, this would be `100 * min(30/(30+10), 25/(25+10+5)) = 62.5`.
 8. hets: a list of the heterozygous SNP depths. For example `30,10.25,10,5` corresponds to two
 heterozygous SNPs, the first with read depths 30 and 10, and the second with depths 25, 10, and 5.
 
