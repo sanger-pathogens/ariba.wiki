@@ -50,9 +50,9 @@ The meaning of the columns in `report.tsv` is as follows.
 | 18. has_known_var      | if known_var=1, 1 or 0 for whether or not the assembly has the variant |
 | 19. ref_ctg_change     | amino acid or nucleotide change between reference and contig, eg I42L |
 | 20. ref_ctg_effect     | effect of change between reference and contig, eg SYS, NONSYN (amino acid changes only) |
-| 21. ref_start          | start position of variant in contig |
-| 22. ref_end            | end position of variant in contig |
-| 23. ref_nt             | nucleotide(s) in contig at variant position |
+| 21. ref_start          | start position of variant in reference |
+| 22. ref_end            | end position of variant in reference |
+| 23. ref_nt             | nucleotide(s) in reference at variant position |
 | 24. ctg_start          | start position of variant in contig |
 | 25. ctg_end            | end position of variant in contig |
 | 26. ctg_nt             | nucleotide(s) in contig at variant position |
