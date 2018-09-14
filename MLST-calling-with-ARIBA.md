@@ -36,7 +36,7 @@ A star next to any call indicates that there was some uncertainty. For example:
     ST	 gene1   gene2  gene3
     42*  1*      4      7
 
-A start is added if any heterozygous SNPs are detected, the percent of the gene called or percent identity is less than 100, or there is more than one contig in the assembly.
+A star is added if any heterozygous SNPs are detected, the percent of the gene called or percent identity is less than 100, or there is more than one contig in the assembly.
 
 
 **`mlst_report.details.tsv`** has more details on each allele call. For example, the file corresponding to the previous report could look like this:
