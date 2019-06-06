@@ -8,6 +8,8 @@ This downloads a reference dataset from one of:
   PMID: [23650175](http://www.ncbi.nlm.nih.gov/pubmed/23650175)
 * [MEGARes](https://megares.meglab.org/)
   PMID: [27899569](http://www.ncbi.nlm.nih.gov/pubmed/27899569)
+* [NCBI](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/)
+  BioProject: [PRJNA313047](https://www.ncbi.nlm.nih.gov/bioproject/?term=PRJNA313047)
 * [plasmidfinder](https://cge.cbs.dtu.dk/services/PlasmidFinder/)
   PMID: [24777092](http://www.ncbi.nlm.nih.gov/pubmed/24777092)
 * [resfinder](https://cge.cbs.dtu.dk//services/ResFinder/).
