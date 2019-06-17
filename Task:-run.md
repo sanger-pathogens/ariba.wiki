@@ -112,8 +112,8 @@ Assembly options:
 
 * `--assembly_cov INT`. Target read coverage when sampling reads for assembly. The reads are randomly downsampled to the given coverage for assembly. If this option is more than the actual read coverage, then all reads are used for assembly. Default: 50.
 * `--min_scaff_depth INT`. Minimum number of read pairs needed as evidence for scaffold link between two contigs. Default: 10
-* `--spades_mode {wgs,sc,rna}`. If using Spades assembler, either use default WGS mode, Single Cell mode (spades.py --sc) or RNA mode (spades.py --rna). Use SC or RNA mode if your input is from a viral sequencing with very uneven and deep coverage. Set --assembly_cov to some high value if using SC or RNA mode. Spades will need to already be installed on the host,
-* `--spades_options SPADES_OPTIONS`. Extra options to pass to Spades assembler. Sensible default options will be picked based on --spades_mode argument. Anything set here will replace the defaults completely
+* `--spades_mode {wgs,sc,rna}`. If using Spades assembler, either use default WGS mode, Single Cell mode (spades.py --sc) or RNA mode (spades.py --rna). Use SC or RNA mode if your input is from a viral sequencing with very uneven and deep coverage. Set --assembly_cov to some high value if using SC or RNA mode. Spades will need to already be installed on the host.
+* `--spades_options SPADES_OPTIONS`. Extra options to pass to Spades assembler. Sensible default options will be picked based on --spades_mode argument. Anything set here will replace the defaults completely.
 
 Other options:
 
