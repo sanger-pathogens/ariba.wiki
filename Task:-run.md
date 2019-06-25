@@ -115,7 +115,7 @@ Assembly options:
 * `--assembler {fermilite,spades}`. Default: fermilite. Spades will need to be installed on the host.
 * `--spades_mode {wgs,sc,rna}`. If using Spades assembler, either use default WGS mode, Single Cell mode (spades.py --sc) or RNA mode (spades.py --rna). Use SC or RNA mode if your input is from a viral sequencing with very uneven and deep coverage. Set --assembly_cov to some high value if using SC or RNA mode. 
 * `--spades_options SPADES_OPTIONS`. Extra options to pass to Spades assembler. Sensible default options will be picked based on --spades_mode argument. Anything set here will replace the defaults completely. 
-Example: --spades_options '--phred-offset 33'
+Example: `--spades_options '--phred-offset 33'`
 
 Other options:
 
