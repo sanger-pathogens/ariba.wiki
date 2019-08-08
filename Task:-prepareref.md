@@ -208,6 +208,8 @@ The following options affect the clustering using CD-HIT:
   
 * `--cdhit_min_length FLOAT`. Length difference cutoff (cd-hit option -s). Default: 0.
 
+* `--cdhit_max_memory INT`. Memory limit in MB (cd-hit option -M). Default: 0 for unlimited.
+
 Miscellaneous options:
 
 * `--min_gene_length INT`. Minimum allowed length in nucleotides of reference genes. Genes shorter than this are removed. Default: 6.
