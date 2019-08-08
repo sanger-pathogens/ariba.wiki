@@ -208,7 +208,7 @@ The following options affect the clustering using CD-HIT:
   
 * `--cdhit_min_length FLOAT`. Length difference cutoff (cd-hit option -s). Default: 0.
 
-* `--cdhit_max_memory INT`. Memory limit in MB (cd-hit option -M). Default: 0 for unlimited.
+* `--cdhit_max_memory INT`. Memory limit in MB (cd-hit option -M). Use 0 for unlimited.
 
 Miscellaneous options:
 
