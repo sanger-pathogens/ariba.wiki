@@ -238,4 +238,5 @@ in diag_test_aapn_est, MAX_DIAG reached
 Program halted !!
 ```
 
+
 Then please see [issue #278](https://github.com/sanger-pathogens/ariba/issues/278) for the workaround.
