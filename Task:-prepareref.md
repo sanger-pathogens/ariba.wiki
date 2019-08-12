@@ -223,3 +223,17 @@ Miscellaneous options:
 * `--threads INT`. Number of threads (currently only applies to cdhit). Default: 1.
 
 * `--verbose`. Be verbose. Silent by default, unless there are errors.
+
+## Troubleshooting
+
+If you get the following error:
+```
+Warning:
+Some seqs are too long, please rebuild the program with make parameter MAX_SEQ=new-maximum-length (e.g. make MAX_SEQ=10000000)
+Not fatal, but may affect results !!
+....
+Fatal Error:
+in diag_test_aapn_est, MAX_DIAG reached
+Program halted !!
+```
+Then please see issue #278 for the workaround.
