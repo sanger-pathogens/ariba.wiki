@@ -216,6 +216,10 @@ Miscellaneous options:
   
 * `--max_gene_length INT`. Maximum allowed length in nucleotides of reference genes. Genes longer than this are removed. Default: 10000.
 
+* `--min_noncoding_length INT`. Minimum allowed length in nucleotides of non-coding sequences. Sequences shorter than this are removed. Default: 6.
+  
+* `--max_noncoding_length INT`. Maximum allowed length in nucleotides of non-coding sequences. Sequences longer than this are removed. Default: 20000.
+
 * `--genetic_code INT`. Number of genetic code to use. Currently supported 1,4,11. Default: 11.
 
 * `--force`. Overwrite output directory, if it already exists. Without this option, output directory must not already exist.
