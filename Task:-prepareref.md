@@ -107,7 +107,7 @@ in the metadata.
 
 ### Metadata
 
-A metadata file is comprised of reference sequences that passed the sanity check at the stage 1 of ```prepareref```. The file must be tab-delimited and consist of six columns:
+A metadata file (```01.filter.check_metadata.tsv```) is comprised of reference sequences that passed the sanity check at the stage 1 of ```prepareref```. The file must be tab-delimited and consist of six columns:
 
 1. Sequence name. This must match the name used in the FASTA file.
 
@@ -168,6 +168,8 @@ Here are some example lines:
   gene, which means we are only interested in the given amino acid
   change. In this example, no description and
   no group have been given.
+
+In addition to the metadata file, ```prepareref``` produces a log file (```01.filter.check_metadata.log```) to list the removed reference sequences (see output file ```01.filter.check_genes.log``` for their exact sequences).
 
 
 ## Reference sequence and cluster names
