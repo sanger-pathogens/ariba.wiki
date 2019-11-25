@@ -107,8 +107,7 @@ in the metadata.
 
 ### Metadata
 
-A metadata file must be tab-delimited and
-consist of six columns:
+A metadata file is comprised of reference sequences that passed the sanity check at the stage 1 of ```prepareref```. The file must be tab-delimited and consist of six columns:
 
 1. Sequence name. This must match the name used in the FASTA file.
 
