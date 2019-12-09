@@ -90,6 +90,8 @@ The other files written to the output directory are as follows.
 * `assemblies.fa.gz`. This is a gzipped FASTA file of the assemblies.
   It contains the complete, unedited, contigs. Since flanking regions of each reference sequence is assembled, the contig is usually longer than its matching reference sequence.
 
+* `debug.report.tsv`. Not only does this file contains all rows of `report.tsv`, but also includes rows about synonymous mutations.
+
 * `log.clusters.gz`. Detailed logging is kept for the progress of
   each cluster. This is a gzipped file containing all the logging
   information.
