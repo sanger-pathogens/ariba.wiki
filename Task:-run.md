@@ -75,21 +75,20 @@ If you want a short summary of genes present and the corresponding flags, run:
 
 The other files written to the output directory are as follows.
 
-* `assembled_genes.fa.gz`. This is a gzipped FASTA file of assembled
-  gene sequences. It does not contain non-coding sequences (those are
-  in `assembled_seqs.fa.gz`), only genes. When comparing a local assembly
-  to a gene, mismatches near the end of the gene can cause the alignment
-  to be too short. ARIBA tries to extend the match by looking for start
-  and stop codons. The extended sequences are in this file.
-  The not extended sequences are in `assembled_seqs.fa.gz`.
-
 * `assembled_seqs.fa.gz`. This is a gzipped FASTA of the assembled
   sequences. During assembly, the sequence flanking each reference sequence
   is assembled, but in this file only the parts of the contigs that match
   the reference sequences are kept.
 
+* `assembled_genes.fa.gz`. This is a gzipped FASTA file of assembled
+  gene sequences. It does not contain non-coding sequences (those are
+  in `assembled_seqs.fa.gz`), only genes. When comparing a local assembly
+  to a gene, mismatches near the end of the gene can cause the alignment
+  to be too short. ARIBA tries to extend the match by looking for start
+  and stop codons. The extended sequences are in this file, whereas the unextended sequences are in `assembled_seqs.fa.gz`.
+
 * `assemblies.fa.gz`. This is a gzipped FASTA file of the assemblies.
-  It contains the complete, unedited, contigs.
+  It contains the complete, unedited, contigs. Since flanking regions of each reference sequence is assembled, the contig is usually longer than its matching reference sequence.
 
 * `log.clusters.gz`. Detailed logging is kept for the progress of
   each cluster. This is a gzipped file containing all the logging
