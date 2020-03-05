@@ -15,6 +15,8 @@ Note that a few species have dual typing schemes each. For example:
 - `Escherichia coli#1`: Achtman's seven-gene scheme
 - `Escherichia coli#2`: Pasteur Institute's eight-gene scheme
 
+See [Issue 185](https://github.com/sanger-pathogens/ariba/issues/185) for how to make a customised MLST database.
+
 ## Run ARIBA
 
 Then run MLST using ARIBA with:
