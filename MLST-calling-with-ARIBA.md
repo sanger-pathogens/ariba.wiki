@@ -11,6 +11,9 @@ Download the data (in this example, `Staphylococcus aureus`) using `pubmlstget`:
 
     ariba pubmlstget "Staphylococcus aureus" get_mlst
 
+Note that a few species have dual typing schemes each. For example:
+- `Escherichia coli#1`: Achtman's seven-gene scheme
+- `Escherichia coli#2`: Pasteur Institute's eight-gene scheme
 
 ## Run ARIBA
 
