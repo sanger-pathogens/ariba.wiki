@@ -88,7 +88,7 @@ The other files written to the output directory are as follows.
   and stop codons. The extended sequences are in this file, whereas the unextended sequences are in `assembled_seqs.fa.gz`.
 
 * `assemblies.fa.gz`. This is a gzipped FASTA file of the assemblies.
-  It contains the complete, unedited, contigs. Since flanking regions of each reference sequence is assembled, the contig is usually longer than its matching reference sequence.
+  It contains the complete, unedited, contigs. Since flanking regions of each reference sequence is assembled, the contig is usually longer than its matching reference sequence. As a result, file sizes should often show the following relationship: `assemblies.fa.gz` > `assembled_genes.fa.gz` > `assembled_seqs.fa.gz`.
 
 * `debug.report.tsv`. Not only does this file contain all rows of `report.tsv`, but also includes rows about synonymous mutations.
 
