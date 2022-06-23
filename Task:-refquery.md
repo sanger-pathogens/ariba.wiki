@@ -1,7 +1,7 @@
 # Task: refquery
 
 This looks up information about a sequence or a cluster, using the output
-from [[`prepareref`|Task:-prepareref]]. It can:
+from [[prepareref|Task:-prepareref]]. It can:
 
 1. Given a cluster name, return the names of all the sequences
    in that cluster.
